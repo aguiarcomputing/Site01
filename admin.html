@@ -702,7 +702,7 @@ function redimensionarFoto(arquivo){
       URL.revokeObjectURL(objUrl);
       canvas.toBlob(b=>b?resolve(b):reject(new Error("Não foi possível processar a imagem.")),"image/jpeg",0.85);
     };
-    img.onerror=()=>{ URL.revokeObjectURL(objUrl); reject(new Error("Arquivo de imagem inválido.")); };
+    img.onerror=()=>{ URL.revokeObjectURL(objUrl); reject(new Error("Não consegui ler essa foto (formato não suportado no navegador). Tenta outra foto ou uma captura de tela dela.")); };
     img.src=objUrl;
   });
 }
