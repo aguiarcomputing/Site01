@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área do Cliente | Aguiar Informática São José/SC</title>
+<meta name="description" content="Cadastre-se, registre seu equipamento e acompanhe o atendimento na Aguiar Informática, São José/SC.">
+<meta name="robots" content="noindex,follow">
+<style>
+:root{--bg:#0a1120;--bg2:#0f1a30;--card:#13203a;--line:#22365c;--txt:#eaf1ff;--mut:#a9bcd9;--acc:#2f8cff;--acc2:#19c37d;--err:#ff7a7a;--rad:16px}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg));color:var(--txt);line-height:1.6;min-height:100vh}
+a{color:var(--acc);text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:880px;margin:auto;padding:0 20px 64px}
+header{border-bottom:1px solid var(--line);margin-bottom:36px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.25rem;color:var(--txt)}
+.logo span{color:var(--acc)}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px;margin-bottom:22px}
+.card h2{font-size:1.3rem;margin-bottom:16px}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs button{flex:1;padding:12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:700;cursor:pointer;font-size:1rem}
+.tabs button[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0b1628;color:var(--txt);font-size:1rem;font-family:inherit}
+textarea{min-height:96px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.btn{display:inline-block;background:var(--acc2);color:#04240f;font-weight:800;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font-size:1rem;margin-top:20px}
+.btn.blue{background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.msg{margin-top:16px;padding:12px 16px;border-radius:10px;display:none}
+.msg.ok{display:block;background:#0d3320;border:1px solid var(--acc2)}
+.msg.erro{display:block;background:#3a1414;border:1px solid var(--err);color:#ffd7d7}
+.hidden{display:none!important}
+.equip{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;background:#0f1d36}
+.equip h3{font-size:1.08rem}
+.equip p{color:var(--mut);font-size:.95rem}
+.status{display:inline-block;padding:3px 12px;border-radius:999px;background:#14305e;color:#bcd6ff;font-size:.85rem;font-weight:700;text-transform:capitalize}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer{color:var(--mut);text-align:center;padding:28px 20px;border-top:1px solid var(--line);font-size:.92rem}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-bottom:0"><div class="nav">
+<a class="logo" href="index.html">Aguiar <span>Informática</span></a>
+<a href="index.html">← Voltar ao site</a>
+</div></div></header>
+
+<main class="wrap">
+<h1>Área do cliente</h1>
+<p class="sub">Cadastre-se e registre seu equipamento. Quando ele chegar aqui, já sabemos a configuração e o problema — atendimento mais rápido pra você.</p>
+
+<!-- Deslogado -->
+<section id="auth" class="card">
+<div class="tabs" role="tablist">
+<button id="tab-login" role="tab" aria-selected="true" type="button">Entrar</button>
+<button id="tab-cadastro" role="tab" aria-selected="false" type="button">Criar conta</button>
+</div>
+
+<form id="form-login">
+<label for="login-email">E-mail</label>
+<input id="login-email" type="email" autocomplete="email" required>
+<label for="login-senha">Senha</label>
+<input id="login-senha" type="password" autocomplete="current-password" required>
+<button class="btn blue" type="submit">Entrar</button>
+</form>
+
+<form id="form-cadastro" class="hidden">
+<label for="cad-nome">Nome completo</label>
+<input id="cad-nome" type="text" autocomplete="name" required>
+<label for="cad-whatsapp">WhatsApp (com DDD)</label>
+<input id="cad-whatsapp" type="tel" autocomplete="tel" placeholder="(48) 99999-9999" required>
+<label for="cad-email">E-mail</label>
+<input id="cad-email" type="email" autocomplete="email" required>
+<label for="cad-senha">Senha (mínimo 6 caracteres)</label>
+<input id="cad-senha" type="password" autocomplete="new-password" minlength="6" required>
+<button class="btn" type="submit">Criar conta</button>
+</form>
+
+<div id="auth-msg" class="msg" role="status"></div>
+</section>
+
+<!-- Logado -->
+<section id="painel" class="hidden">
+<div class="card">
+<div class="topo">
+<div><h2 style="margin:0" id="ola">Olá!</h2><p class="sub" style="margin:4px 0 0" id="meu-email"></p></div>
+<button id="btn-sair" class="btn ghost" type="button" style="margin:0">Sair</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Cadastrar equipamento</h2>
+<form id="form-equip">
+<div class="grid2">
+<div><label for="eq-tipo">Tipo</label>
+<select id="eq-tipo" required>
+<option value="notebook">Notebook</option>
+<option value="desktop">Desktop / PC</option>
+<option value="outro">Outro</option>
+</select></div>
+<div><label for="eq-modelo">Marca / modelo</label>
+<input id="eq-modelo" type="text" placeholder="Ex.: Samsung Book NP550XDA" required></div>
+<div><label for="eq-processador">Processador</label>
+<input id="eq-processador" type="text" placeholder="Ex.: Intel Core i3 11ª geração"></div>
+<div><label for="eq-ram">Memória RAM</label>
+<input id="eq-ram" type="text" placeholder="Ex.: 8GB"></div>
+<div><label for="eq-armazenamento">Armazenamento</label>
+<input id="eq-armazenamento" type="text" placeholder="Ex.: SSD 500GB"></div>
+</div>
+<label for="eq-problema">Qual o problema?</label>
+<textarea id="eq-problema" placeholder="Descreva o defeito ou o serviço que você precisa" required></textarea>
+<button class="btn" type="submit">Salvar equipamento</button>
+</form>
+<div id="equip-msg" class="msg" role="status"></div>
+</div>
+
+<div class="card">
+<h2>Meus equipamentos</h2>
+<div id="lista"><p class="sub">Carregando…</p></div>
+</div>
+</section>
+</main>
+
+<footer>Aguiar Informática · R. Lourival Luiz Gomes, 116 - Areias, São José/SC · WhatsApp <a href="https://wa.me/5548991890567">(48) 99189-0567</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://gvogxwhejchuhdofymws.supabase.co";
+const SUPABASE_KEY = "sb_publishable_S_0_qfOCOj7F6G17BtlsTg_QOE5HRHq";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+function mostrarMsg(el, texto, ok) {
+  el.textContent = texto;
+  el.className = "msg " + (ok ? "ok" : "erro");
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+// Abas
+$("tab-login").onclick = () => trocarAba(true);
+$("tab-cadastro").onclick = () => trocarAba(false);
+function trocarAba(login) {
+  $("form-login").classList.toggle("hidden", !login);
+  $("form-cadastro").classList.toggle("hidden", login);
+  $("tab-login").setAttribute("aria-selected", login);
+  $("tab-cadastro").setAttribute("aria-selected", !login);
+}
+
+// Cadastro
+$("form-cadastro").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  const nome = $("cad-nome").value.trim(), whatsapp = $("cad-whatsapp").value.trim();
+  const { data, error } = await sb.auth.signUp({
+    email: $("cad-email").value.trim(),
+    password: $("cad-senha").value,
+    options: { data: { nome, whatsapp } }
+  });
+  if (error) { mostrarMsg($("auth-msg"), "Não foi possível criar a conta: " + error.message, false); btn.disabled = false; return; }
+  if (data.user) {
+    await sb.from("profiles").upsert({ id: data.user.id, nome, whatsapp });
+  }
+  if (!data.session) {
+    mostrarMsg($("auth-msg"), "Conta criada! Confirme pelo link enviado ao seu e-mail e depois entre aqui.", true);
+  }
+  btn.disabled = false;
+});
+
+// Login
+$("form-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  const { error } = await sb.auth.signInWithPassword({
+    email: $("login-email").value.trim(),
+    password: $("login-senha").value
+  });
+  if (error) mostrarMsg($("auth-msg"), "E-mail ou senha incorretos. Confira e tente de novo.", false);
+  btn.disabled = false;
+});
+
+// Logout
+$("btn-sair").onclick = async () => { await sb.auth.signOut(); };
+
+// Equipamento
+$("form-equip").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { mostrarMsg($("equip-msg"), "Sua sessão expirou. Entre novamente.", false); btn.disabled = false; return; }
+  const { error } = await sb.from("equipamentos").insert({
+    user_id: user.id,
+    tipo: $("eq-tipo").value,
+    modelo: $("eq-modelo").value.trim(),
+    processador: $("eq-processador").value.trim() || null,
+    ram: $("eq-ram").value.trim() || null,
+    armazenamento: $("eq-armazenamento").value.trim() || null,
+    problema: $("eq-problema").value.trim()
+  });
+  if (error) {
+    mostrarMsg($("equip-msg"), "Não foi possível salvar: " + error.message, false);
+  } else {
+    mostrarMsg($("equip-msg"), "Equipamento cadastrado! Traga ele até a loja ou chame no WhatsApp (48) 99189-0567.", true);
+    e.target.reset();
+    carregarEquipamentos();
+  }
+  btn.disabled = false;
+});
+
+async function carregarEquipamentos() {
+  const { data, error } = await sb.from("equipamentos")
+    .select("*").order("created_at", { ascending: false });
+  const lista = $("lista");
+  if (error) { lista.innerHTML = "<p class='sub'>Erro ao carregar: " + esc(error.message) + "</p>"; return; }
+  if (!data.length) { lista.innerHTML = "<p class='sub'>Nenhum equipamento cadastrado ainda. Cadastre o primeiro no formulário acima.</p>"; return; }
+  lista.innerHTML = data.map(eq => `
+    <article class="equip">
+      <div class="topo"><h3>${esc(eq.modelo)}</h3><span class="status">${esc(eq.status || "recebido")}</span></div>
+      <p>Tipo: ${esc(eq.tipo)}${eq.processador ? " · " + esc(eq.processador) : ""}${eq.ram ? " · RAM " + esc(eq.ram) : ""}${eq.armazenamento ? " · " + esc(eq.armazenamento) : ""}</p>
+      <p>Problema: ${esc(eq.problema)}</p>
+      <p>Cadastrado em ${new Date(eq.created_at).toLocaleDateString("pt-BR")}</p>
+    </article>`).join("");
+}
+
+async function atualizarTela(session) {
+  const logado = !!session;
+  $("auth").classList.toggle("hidden", logado);
+  $("painel").classList.toggle("hidden", !logado);
+  if (logado) {
+    const user = session.user;
+    $("meu-email").textContent = user.email;
+    const { data: perfil } = await sb.from("profiles").select("nome").eq("id", user.id).single();
+    const nome = perfil?.nome || user.user_metadata?.nome;
+    $("ola").textContent = nome ? "Olá, " + nome.split(" ")[0] + "!" : "Olá!";
+    carregarEquipamentos();
+  }
+}
+
+sb.auth.getSession().then(({ data }) => atualizarTela(data.session));
+sb.auth.onAuthStateChange((_evento, session) => atualizarTela(session));
+</script>
+</body>
+</html>
