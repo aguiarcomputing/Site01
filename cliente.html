@@ -101,6 +101,7 @@ textarea{min-height:110px}
 </form>
 
 <div id="auth-msg" class="msg" role="status"></div>
+<button id="btn-reenviar" type="button" class="hidden" style="margin-top:12px;width:100%;min-height:52px;border-radius:999px;border:1px solid #2b6cb0;background:transparent;color:#7cc4ff;font-size:16px">Reenviar e-mail de confirmação</button>
 </section>
 
 <!-- Logado -->
@@ -187,10 +188,18 @@ $("form-cadastro").addEventListener("submit", async e => {
     await sb.from("profiles").upsert({ id: data.user.id, nome, whatsapp });
   }
   if (!data.session) {
-    mostrarMsg($("auth-msg"), "Conta criada! Confirme pelo link enviado ao seu e-mail e depois entre aqui.", true);
+    mostrarMsg($("auth-msg"), "Conta criada! Confirme pelo link enviado ao seu e-mail e depois entre aqui. Não chegou? Toque em Reenviar e-mail de confirmação.", true); $("btn-reenviar").classList.remove("hidden");
   }
   btn.disabled = false;
 });
+
+// Reenviar confirmação
+$("btn-reenviar").onclick = async () => {
+  const email = ($("cad-email").value || $("login-email").value || "").trim();
+  if (!email) { mostrarMsg($("auth-msg"), "Informe seu e-mail para reenviar a confirmação.", false); return; }
+  const { error } = await sb.auth.resend({ type: "signup", email });
+  mostrarMsg($("auth-msg"), error ? "Não foi possível reenviar: " + error.message : "E-mail de confirmação reenviado! Confira sua caixa de entrada e o spam.", !error);
+};
 
 // Login
 $("form-login").addEventListener("submit", async e => {
