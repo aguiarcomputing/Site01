@@ -76,6 +76,18 @@ section{padding:84px 0}
 .product{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;background:linear-gradient(135deg,#0B2142,var(--card));border:1px solid rgba(8,120,255,.45);border-radius:22px;padding:38px;box-shadow:0 0 44px rgba(8,120,255,.16)}
 .product h3{text-transform:uppercase;font-weight:900;font-size:clamp(1.5rem,3vw,2rem);line-height:1.1}
 .product ul{color:var(--mut);padding-left:20px;margin:16px 0 24px;display:grid;gap:6px}
+.loja-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.prod-card{background:linear-gradient(160deg,#0B2142,var(--card));border:1px solid rgba(8,120,255,.4);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 0 30px rgba(8,120,255,.12)}
+.prod-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.prod-card h3{text-transform:uppercase;font-weight:800;font-size:1.3rem;line-height:1.15}
+.prod-card .desc{color:var(--mut);flex:1;white-space:pre-line}
+.prod-cat{color:var(--acc);text-transform:uppercase;letter-spacing:.16em;font-weight:800;font-size:.72rem}
+.prod-preco{font-size:2.1rem;font-weight:900;color:var(--acc);font-family:"Arial Narrow",system-ui,sans-serif;line-height:1}
+.prod-preco s{color:var(--mut);font-size:1.05rem;font-weight:600;margin-right:8px}
+.prod-estoque{color:var(--mut);font-size:.92rem}
+.selo-esgotado{display:inline-block;background:rgba(255,122,122,.15);border:1px solid rgba(255,122,122,.55);color:#ffb3b3;font-weight:800;padding:4px 14px;border-radius:999px;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em}
+.prod-card .btn{width:100%}
+.prod-card.esgotado{opacity:.75}
 .product .price{font-size:3rem;color:var(--acc);text-shadow:0 0 26px rgba(8,120,255,.5)}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
 details[open]{border-color:rgba(8,120,255,.55);box-shadow:0 0 22px rgba(8,120,255,.12)}
@@ -113,6 +125,7 @@ section{padding:56px 0}
 .step{padding:0 0 0 66px}
 .step .num{position:absolute;left:0;top:0;margin:0}
 .product{grid-template-columns:1fr;padding:26px 22px}
+.loja-grid{grid-template-columns:1fr}
 .product .btn{width:100%}
 .float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
 }
@@ -124,7 +137,7 @@ section{padding:56px 0}
 <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">☰</button>
 <nav id="menuPrincipal" aria-label="Principal"><ul>
 <li><a href="#servicos">Serviços</a></li><li><a href="#como-funciona">Como funciona</a></li>
-<li><a href="#usado">Notebook usado</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#contato">Contato</a></li><li><a href="cliente.html">Área do cliente</a></li>
+<li><a href="#loja">Loja</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#contato">Contato</a></li><li><a href="cliente.html">Área do cliente</a></li>
 </ul></nav>
 <a class="btn wa" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20na%20Aguiar%20Inform%C3%A1tica." target="_blank" rel="noopener noreferrer">WhatsApp</a>
 </div></header>
@@ -172,23 +185,12 @@ section{padding:56px 0}
 <div class="step"><div class="num">4</div><h3>Entrega</h3><p>Equipamento testado e pronto, com explicação do que foi feito.</p></div>
 </div></div></section>
 
-<section id="usado"><div class="wrap">
-<p class="kicker">Oportunidade</p>
-<h2>Notebook usado com garantia</h2>
-<p class="sub">Equipamento revisado, pronto para uso, com retirada local em São José/SC.</p>
-<div class="product">
-<div>
-<h3>Notebook Samsung Book — Intel Core i3 11ª geração</h3>
-<ul>
-<li>Memória 8GB · SSD 500GB · Tela Full HD 15,6"</li>
-<li>Bateria em 85% · Acompanha carregador</li>
-<li>Revisado · <strong>90 dias de garantia</strong></li>
-<li>Retirada local: R. Lourival Luiz Gomes, 116 - Areias, São José/SC</li>
-</ul>
-<a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Tenho%20interesse%20no%20notebook%20Samsung%20Book%20usado%20de%20R%24%201.500.">Tenho interesse</a>
-</div>
-<div><p class="price">R$ 1.500</p><p style="color:var(--mut)">Unidade única. Chame no WhatsApp para confirmar disponibilidade.</p></div>
-</div></div></section>
+<section id="loja"><div class="wrap">
+<p class="kicker">Loja</p>
+<h2>Produtos usados e novos</h2>
+<p class="sub">Equipamentos revisados e peças com garantia, retirada local em São José/SC. Chame no WhatsApp para confirmar disponibilidade.</p>
+<div class="loja-grid" id="loja-grid"><p class="sub">Carregando produtos…</p></div>
+</div></section>
 
 <section id="avaliacoes"><div class="wrap">
 <p class="kicker">Reputação</p>
@@ -236,6 +238,39 @@ section{padding:56px 0}
 var b=document.getElementById('menuBtn'),n=document.getElementById('menuPrincipal');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';}});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var grid=document.getElementById('loja-grid');
+  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function moeda(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+  function fotoSegura(u){try{var x=new URL(u);return x.protocol==="https:"?x.href:null;}catch(e){return null;}}
+  function vazio(msg){grid.innerHTML='<p class="sub">'+esc(msg)+' <a target="_blank" rel="noopener noreferrer" href="https://wa.me/5548991890567?text='+encodeURIComponent("Olá! Quero saber os produtos disponíveis na loja.")+'">Perguntar no WhatsApp</a></p>';}
+  try{
+    var sb=window.supabase.createClient("https://gvogxwhejchuhdofymws.supabase.co","sb_publishable_S_0_qfOCOj7F6G17BtlsTg_QOE5HRHq");
+    sb.from("produtos_publicos").select("*").order("created_at",{ascending:false}).then(function(res){
+      if(res.error||!res.data||!res.data.length){vazio("Nenhum produto em vitrine no momento.");return;}
+      grid.innerHTML=res.data.map(function(p){
+        var esgotado=p.status==="esgotado"||Number(p.estoque)<=0;
+        var promo=p.preco_promocional!=null&&Number(p.preco_promocional)<Number(p.preco);
+        var precoFinal=promo?p.preco_promocional:p.preco;
+        var foto=fotoSegura(p.foto_url||"");
+        var texto="Olá! Tenho interesse no produto "+p.nome+" ("+moeda(precoFinal)+") anunciado na loja do site. Ainda está disponível?";
+        var wa="https://wa.me/5548991890567?text="+encodeURIComponent(texto);
+        return '<article class="prod-card'+(esgotado?" esgotado":"")+'">'
+          +(foto?'<img src="'+esc(foto)+'" alt="'+esc(p.nome)+'" loading="lazy">':"")
+          +((p.categoria||p.marca)?'<p class="prod-cat">'+esc([p.categoria,p.marca].filter(Boolean).join(" · "))+'</p>':"")
+          +'<h3>'+esc(p.nome)+'</h3>'
+          +(p.descricao_curta?'<p class="desc">'+esc(p.descricao_curta)+'</p>':"")
+          +(esgotado?'<span class="selo-esgotado">Esgotado</span>':'<p class="prod-estoque">'+(Number(p.estoque)===1?"Unidade única":esc(p.estoque)+" unidades")+' · retirada local em São José/SC</p>')
+          +'<p class="prod-preco">'+(promo?'<s>'+esc(moeda(p.preco))+'</s>':"")+esc(moeda(precoFinal))+'</p>'
+          +'<a class="btn '+(esgotado?"ghost":"wa")+'" target="_blank" rel="noopener noreferrer" href="'+esc(wa)+'">'+(esgotado?"Consultar no WhatsApp":"Tenho interesse")+'</a>'
+          +'</article>';
+      }).join("");
+    }).catch(function(){vazio("Não foi possível carregar a loja agora.");});
+  }catch(e){vazio("Não foi possível carregar a loja agora.");}
+})();
 </script>
 </body>
 </html>
