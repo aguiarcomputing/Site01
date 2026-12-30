@@ -16,78 +16,105 @@
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Aguiar Informática","description":"Assistência técnica de notebooks e PCs em São José/SC","url":"https://www.aguiarinformatica.com.br/","telephone":"+55-48-99189-0567","email":"suporte@aguiarinformatica.com.br","address":{"@type":"PostalAddress","streetAddress":"R. Lourival Luiz Gomes, 116 - Areias","addressLocality":"São José","addressRegion":"SC","postalCode":"88113-835","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"18:00"}],"sameAs":["https://www.instagram.com/aguiarcomputing/"]}
 </script>
 <style>
-:root{--bg:#0a1120;--bg2:#0f1a30;--card:#13203a;--line:#22365c;--txt:#eaf1ff;--mut:#a9bcd9;--acc:#2f8cff;--acc2:#19c37d;--rad:16px}
+:root{--bg:#050B14;--card:#0A1626;--line:#1B2E47;--txt:#FFFFFF;--mut:#9AA7B8;--acc:#0878FF;--wa:#22C55E;--rad:18px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden;padding-bottom:88px}
 a{color:var(--acc);text-decoration:none}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-.wrap{max-width:1120px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(10,17,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
-.logo{font-weight:800;font-size:1.25rem;color:var(--txt)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 20px}
+h1,h2,h3,.logo{font-family:"Arial Narrow","Liberation Sans Narrow",system-ui,sans-serif;font-stretch:condensed;letter-spacing:.01em}
+h2{text-transform:uppercase;font-weight:900;font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.05;margin-bottom:10px}
+.kicker{color:var(--acc);text-transform:uppercase;letter-spacing:.22em;font-weight:800;font-size:.78rem;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.sub{color:var(--mut);max-width:70ch;margin-bottom:34px;font-size:1.05rem}
+header{position:sticky;top:0;background:rgba(5,11,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-weight:900;text-transform:uppercase;font-size:1.35rem;color:var(--txt);white-space:nowrap}
 .logo span{color:var(--acc)}
-nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
-nav a{color:var(--mut);font-weight:600}
-nav a:hover{color:var(--txt)}
-.btn{display:inline-block;background:var(--acc2);color:#04240f;font-weight:800;padding:12px 20px;border-radius:999px;border:0;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.btn.blue{background:var(--acc);color:#fff}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.hero{padding:72px 0 56px;background:radial-gradient(900px 420px at 80% -10%,#1d4e9e55,transparent),linear-gradient(180deg,var(--bg2),var(--bg))}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;max-width:18ch}
-.hero p{color:var(--mut);max-width:62ch;margin:18px 0 26px;font-size:1.1rem}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.badge{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;color:var(--mut);font-size:.92rem}
-section{padding:56px 0}
-h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:8px}
-.sub{color:var(--mut);max-width:70ch;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:1.12rem}
+nav ul{display:flex;gap:22px;list-style:none}
+nav a{color:var(--mut);font-weight:600;font-size:.95rem}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;border:1px solid var(--acc);cursor:pointer;min-height:52px;box-shadow:0 0 24px rgba(8,120,255,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(8,120,255,.55)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#04150a;box-shadow:0 0 24px rgba(34,197,94,.3)}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--acc)}
+header .btn{min-height:46px;padding:10px 20px}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:#fff;border-radius:10px;min-width:46px;min-height:46px;font-size:1.3rem;cursor:pointer}
+.hero{min-height:calc(100svh - 75px);display:flex;align-items:center;padding:70px 0;background:radial-gradient(900px 500px at 85% 0%,rgba(8,120,255,.22),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(8,120,255,.1),transparent 60%),linear-gradient(180deg,#071222,var(--bg))}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(10,22,38,.8);padding:8px 16px;border-radius:999px;color:var(--mut);font-size:.9rem;font-weight:600;margin-bottom:26px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--wa);box-shadow:0 0 10px var(--wa);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;text-transform:uppercase;font-weight:900;max-width:14ch}
+.hero h1 .azul{color:var(--acc);text-shadow:0 0 34px rgba(8,120,255,.55)}
+.hero p{color:var(--mut);max-width:60ch;margin:24px 0 32px;font-size:1.15rem}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.badge{border:1px solid var(--line);background:var(--card);padding:8px 15px;border-radius:999px;color:var(--mut);font-size:.9rem}
+.marquee{background:var(--acc);overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02);box-shadow:0 0 40px rgba(8,120,255,.4)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-family:"Arial Narrow",system-ui,sans-serif;font-size:1.05rem;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track,.pill i{animation:none}}
+section{padding:84px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card:hover{border-color:rgba(8,120,255,.6);box-shadow:0 0 30px rgba(8,120,255,.18);transform:translateY(-3px)}
+.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(8,120,255,.13);border:1px solid rgba(8,120,255,.35);color:var(--acc)}
+.icon svg{width:26px;height:26px}
+.card h3{text-transform:uppercase;font-weight:800;font-size:1.25rem;line-height:1.15}
 .card p{color:var(--mut);flex:1}
-.price{font-size:1.35rem;font-weight:800;color:var(--acc2)}
+.price{font-size:1.7rem;font-weight:900;color:#fff;font-family:"Arial Narrow",system-ui,sans-serif}
 .price small{font-size:.85rem;color:var(--mut);font-weight:600}
-.steps{counter-reset:step}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px}
-.step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:12px}
+.card .btn{width:100%}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative;margin-top:10px}
+.timeline::before{content:"";position:absolute;top:23px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.55}
+.step{padding:0 18px;text-align:left;position:relative}
+.step .num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--acc);color:#fff;font-weight:900;box-shadow:0 0 20px rgba(8,120,255,.45);margin-bottom:18px;position:relative;z-index:1}
+.step h3{text-transform:uppercase;font-weight:800;font-size:1.3rem;margin-bottom:6px}
 .step p{color:var(--mut)}
-.product{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;background:linear-gradient(135deg,#14305e,var(--card));border:1px solid var(--line);border-radius:20px;padding:30px}
-.product ul{color:var(--mut);padding-left:20px;margin:12px 0 20px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
-summary{font-weight:700;cursor:pointer}
-details p{color:var(--mut);margin-top:10px}
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut)}
-.float{position:fixed;right:18px;bottom:18px;background:var(--acc2);color:#04240f;font-weight:800;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px #0008;z-index:20}
-img,video{max-width:100%}
-body{overflow-x:hidden;padding-bottom:84px}
-.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;min-width:44px;min-height:44px;font-size:1.3rem;cursor:pointer}
-@media(max-width:720px){
-.wrap{padding:0 16px}
-.nav{flex-wrap:nowrap;padding:10px 0;gap:8px}
-.logo{font-size:clamp(.95rem,4.6vw,1.15rem);white-space:nowrap;overflow:visible;flex:0 1 auto}
-.menu-btn{display:grid;place-items:center;margin-left:auto}
-header .btn{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+.product{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;background:linear-gradient(135deg,#0B2142,var(--card));border:1px solid rgba(8,120,255,.45);border-radius:22px;padding:38px;box-shadow:0 0 44px rgba(8,120,255,.16)}
+.product h3{text-transform:uppercase;font-weight:900;font-size:clamp(1.5rem,3vw,2rem);line-height:1.1}
+.product ul{color:var(--mut);padding-left:20px;margin:16px 0 24px;display:grid;gap:6px}
+.product .price{font-size:3rem;color:var(--acc);text-shadow:0 0 26px rgba(8,120,255,.5)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+details[open]{border-color:rgba(8,120,255,.55);box-shadow:0 0 22px rgba(8,120,255,.12)}
+summary{font-weight:700;cursor:pointer;padding:18px 22px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:1.5rem;font-weight:900}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);padding:0 22px 20px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.cta-final{text-align:center;background:radial-gradient(700px 340px at 50% 0%,rgba(8,120,255,.28),transparent 65%),var(--card);border:1px solid rgba(8,120,255,.45);border-radius:24px;padding:60px 26px;box-shadow:0 0 50px rgba(8,120,255,.2)}
+.cta-final h2{max-width:20ch;margin:0 auto 14px}
+.cta-final p{color:var(--mut);max-width:56ch;margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:.95rem}
+.float{position:fixed;right:18px;bottom:18px;background:var(--wa);color:#04150a;font-weight:900;padding:15px 24px;border-radius:999px;box-shadow:0 10px 34px rgba(34,197,94,.45);z-index:40;min-height:54px;display:inline-flex;align-items:center}
+@media(max-width:820px){
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:#071222;border-bottom:1px solid var(--line);padding:8px 16px 16px}
 nav.open{display:block}
 nav ul{flex-direction:column;gap:0}
-nav a{display:flex;align-items:center;min-height:48px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
-header{position:sticky}
+nav a{display:flex;align-items:center;min-height:50px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.menu-btn{display:grid;place-items:center;margin-left:auto}
 header .wrap{position:relative}
-.hero{padding:36px 0 32px}
-.hero h1{font-size:clamp(1.75rem,8vw,2.3rem)}
-.hero p{font-size:1rem;margin:14px 0 20px}
-.hero .btn{display:flex;justify-content:center;width:100%;min-height:52px;align-items:center;margin-bottom:10px;text-align:center}
-.badges{margin-top:16px}.badge{font-size:.85rem;padding:7px 11px}
-section{padding:40px 0}
+header .btn{display:none}
+}
+@media(max-width:720px){
+.wrap{padding:0 16px}
+.logo{font-size:clamp(.95rem,4.6vw,1.2rem)}
+.hero{min-height:auto;padding:52px 0 58px}
+.hero h1{font-size:clamp(2.3rem,11vw,3.2rem)}
+.hero p{font-size:1.02rem}
+.ctas .btn{width:100%;min-height:56px}
+section{padding:56px 0}
 .grid,.contact{grid-template-columns:1fr}
-.card,.step{padding:20px}
-.card .btn,.product .btn{display:flex;justify-content:center;align-items:center;min-height:50px;width:100%;text-align:center}
-.product{grid-template-columns:1fr;padding:22px}
-details{padding:6px 16px}summary{min-height:48px;display:flex;align-items:center}
-.float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:13px 18px;min-height:50px;display:inline-flex;align-items:center}
-footer{padding-bottom:24px}
+.timeline{grid-template-columns:1fr;gap:30px}
+.timeline::before{left:23px;right:auto;top:4%;bottom:4%;width:2px;height:auto;background:linear-gradient(180deg,transparent,var(--acc),transparent)}
+.step{padding:0 0 0 66px}
+.step .num{position:absolute;left:0;top:0;margin:0}
+.product{grid-template-columns:1fr;padding:26px 22px}
+.product .btn{width:100%}
+.float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
@@ -99,43 +126,54 @@ footer{padding-bottom:24px}
 <li><a href="#servicos">Serviços</a></li><li><a href="#como-funciona">Como funciona</a></li>
 <li><a href="#usado">Notebook usado</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#contato">Contato</a></li><li><a href="cliente.html">Área do cliente</a></li>
 </ul></nav>
-<a class="btn" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20na%20Aguiar%20Inform%C3%A1tica." target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn wa" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20na%20Aguiar%20Inform%C3%A1tica." target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 
 <main id="inicio">
 <div class="hero"><div class="wrap">
-<h1>Seu notebook ou PC funcionando de novo, em São José/SC</h1>
-<p>Assistência técnica especializada: formatação, troca de tela, upgrade de SSD e memória, limpeza interna e montagem de PC gamer. Orçamento pelo WhatsApp, sem compromisso.</p>
-<a class="btn" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Meu%20notebook%2FPC%20precisa%20de%20assist%C3%AAncia.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+<span class="pill"><i></i> Aberto todos os dias · Areias, São José/SC</span>
+<h1>Seu notebook ou PC <span class="azul">funcionando de novo</span></h1>
+<p>Assistência técnica especializada em São José/SC: formatação, troca de tela, upgrade de SSD e memória, limpeza interna e montagem de PC gamer. Orçamento pelo WhatsApp, sem compromisso.</p>
+<div class="ctas">
+<a class="btn wa" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Meu%20notebook%2FPC%20precisa%20de%20assist%C3%AAncia.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
 <a class="btn ghost" href="#servicos">Ver serviços e preços</a>
-<div class="badges"><span class="badge">Aberto todos os dias</span><span class="badge">Areias, São José/SC</span><span class="badge">Seg–Sex 8h–18h · Sáb/Dom 12h–18h</span></div>
+</div>
+<div class="badges"><span class="badge">Seg–Sex 8h–18h</span><span class="badge">Sáb/Dom 12h–18h</span><span class="badge">R. Lourival Luiz Gomes, 116 - Areias</span></div>
+</div></div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<span>Formatação</span><span>•</span><span>Upgrade SSD</span><span>•</span><span>Troca de tela</span><span>•</span><span>Limpeza interna</span><span>•</span><span>PC Gamer</span><span>•</span><span>Suporte remoto</span><span>•</span><span>Redes</span><span>•</span>
+<span>Formatação</span><span>•</span><span>Upgrade SSD</span><span>•</span><span>Troca de tela</span><span>•</span><span>Limpeza interna</span><span>•</span><span>PC Gamer</span><span>•</span><span>Suporte remoto</span><span>•</span><span>Redes</span><span>•</span>
 </div></div>
 
 <section id="servicos"><div class="wrap">
-<h2>Serviços</h2>
+<p class="kicker">Nossos serviços</p>
+<h2>Serviços e preços</h2>
 <p class="sub">Preços de mão de obra/serviço. Peças, quando necessárias, são orçadas à parte e só entram com a sua aprovação.</p>
 <div class="grid">
-<article class="card"><h3>Limpeza interna + pasta térmica</h3><p>Notebook esquentando ou desligando? Limpeza completa e troca da pasta térmica.</p><p class="price">R$ 130</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20limpeza%20interna%20%2B%20pasta%20t%C3%A9rmica.">Pedir pelo WhatsApp</a></article>
-<article class="card"><h3>Troca de tela de notebook</h3><p>Tela quebrada, com manchas ou sem imagem. Mão de obra especializada; peça à parte.</p><p class="price">R$ 185 <small>mão de obra</small></p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20troca%20de%20tela%20de%20notebook.">Pedir pelo WhatsApp</a></article>
-<article class="card"><h3>Formatação + Windows e programas</h3><p>Windows instalado e atualizado, programas básicos e drivers configurados.</p><p class="price">R$ 150</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20formata%C3%A7%C3%A3o%20%2B%20Windows%20e%20programas.">Pedir pelo WhatsApp</a></article>
-<article class="card"><h3>Troca de HD por SSD + clonagem</h3><p>Seu computador muito mais rápido, com seus arquivos e sistema clonados.</p><p class="price">R$ 225</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20troca%20de%20HD%20por%20SSD%20%2B%20clonagem.">Pedir pelo WhatsApp</a></article>
-<article class="card"><h3>Instalação / upgrade de memória RAM</h3><p>Mais memória para trabalhar e jogar sem travar.</p><p class="price">R$ 65</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20instala%C3%A7%C3%A3o%2Fupgrade%20de%20mem%C3%B3ria%20RAM.">Pedir pelo WhatsApp</a></article>
-<article class="card"><h3>Montagem de PC gamer</h3><p>Montamos seu PC gamer no conforto da sua casa, com as peças certas para o seu orçamento.</p><p class="price">Sob consulta</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20montagem%20de%20PC%20gamer.">Pedir pelo WhatsApp</a></article>
-<article class="card"><h3>Suporte remoto</h3><p>Problemas de software resolvidos à distância, sem sair de casa.</p><p class="price">Sob consulta</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Preciso%20de%20suporte%20remoto.">Pedir pelo WhatsApp</a></article>
-<article class="card"><h3>Redes e infraestrutura</h3><p>Wi-Fi, cabeamento e rede para sua casa ou empresa.</p><p class="price">Sob consulta</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20redes%2Finfraestrutura.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div><h3>Limpeza interna + pasta térmica</h3><p>Notebook esquentando ou desligando? Limpeza completa e troca da pasta térmica.</p><p class="price">R$ 130</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20limpeza%20interna%20%2B%20pasta%20t%C3%A9rmica.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></div><h3>Troca de tela de notebook</h3><p>Tela quebrada, com manchas ou sem imagem. Mão de obra especializada; peça à parte.</p><p class="price">R$ 185 <small>mão de obra</small></p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20troca%20de%20tela%20de%20notebook.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>Formatação + Windows e programas</h3><p>Windows instalado e atualizado, programas básicos e drivers configurados.</p><p class="price">R$ 150</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20formata%C3%A7%C3%A3o%20%2B%20Windows%20e%20programas.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div><h3>Troca de HD por SSD + clonagem</h3><p>Seu computador muito mais rápido, com seus arquivos e sistema clonados.</p><p class="price">R$ 225</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20troca%20de%20HD%20por%20SSD%20%2B%20clonagem.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="7" rx="1.5"/><path d="M6 15v3M10 15v3M14 15v3M18 15v3M6 11.5h.01M10 11.5h.01M14 11.5h.01M18 11.5h.01"/></svg></div><h3>Instalação / upgrade de memória RAM</h3><p>Mais memória para trabalhar e jogar sem travar.</p><p class="price">R$ 65</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20instala%C3%A7%C3%A3o%2Fupgrade%20de%20mem%C3%B3ria%20RAM.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.5A3 3 0 0 0 8 16.6L9.6 14h4.8l1.6 2.6a3 3 0 0 0 5-1.5l.9-4.5A4.7 4.7 0 0 0 17.3 5z"/></svg></div><h3>Montagem de PC gamer</h3><p>Montamos seu PC gamer no conforto da sua casa, com as peças certas para o seu orçamento.</p><p class="price">Sob consulta</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20montagem%20de%20PC%20gamer.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Suporte remoto</h3><p>Problemas de software resolvidos à distância, sem sair de casa.</p><p class="price">Sob consulta</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Preciso%20de%20suporte%20remoto.">Pedir pelo WhatsApp</a></article>
+<article class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor"/></svg></div><h3>Redes e infraestrutura</h3><p>Wi-Fi, cabeamento e rede para sua casa ou empresa.</p><p class="price">Sob consulta</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Quero%20or%C3%A7amento%20de%20redes%2Finfraestrutura.">Pedir pelo WhatsApp</a></article>
 </div></div></section>
 
 <section id="como-funciona"><div class="wrap">
+<p class="kicker">Processo</p>
 <h2>Como funciona</h2>
 <p class="sub">Simples e transparente, do primeiro contato à entrega.</p>
-<div class="grid steps">
-<div class="step"><h3>Orçamento</h3><p>Chame no WhatsApp, conte o problema e receba uma estimativa sem compromisso.</p></div>
-<div class="step"><h3>Diagnóstico</h3><p>Avaliamos o equipamento e confirmamos o que precisa ser feito.</p></div>
-<div class="step"><h3>Aprovação</h3><p>Nada é feito sem você aprovar o valor final, incluindo peças.</p></div>
-<div class="step"><h3>Entrega</h3><p>Equipamento testado e pronto, com explicação do que foi feito.</p></div>
+<div class="timeline">
+<div class="step"><div class="num">1</div><h3>Orçamento</h3><p>Chame no WhatsApp, conte o problema e receba uma estimativa sem compromisso.</p></div>
+<div class="step"><div class="num">2</div><h3>Diagnóstico</h3><p>Avaliamos o equipamento e confirmamos o que precisa ser feito.</p></div>
+<div class="step"><div class="num">3</div><h3>Aprovação</h3><p>Nada é feito sem você aprovar o valor final, incluindo peças.</p></div>
+<div class="step"><div class="num">4</div><h3>Entrega</h3><p>Equipamento testado e pronto, com explicação do que foi feito.</p></div>
 </div></div></section>
 
 <section id="usado"><div class="wrap">
+<p class="kicker">Oportunidade</p>
 <h2>Notebook usado com garantia</h2>
 <p class="sub">Equipamento revisado, pronto para uso, com retirada local em São José/SC.</p>
 <div class="product">
@@ -147,18 +185,20 @@ footer{padding-bottom:24px}
 <li>Revisado · <strong>90 dias de garantia</strong></li>
 <li>Retirada local: R. Lourival Luiz Gomes, 116 - Areias, São José/SC</li>
 </ul>
-<a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Tenho%20interesse%20no%20notebook%20Samsung%20Book%20usado%20de%20R%24%201.500.">Tenho interesse</a>
+<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Tenho%20interesse%20no%20notebook%20Samsung%20Book%20usado%20de%20R%24%201.500.">Tenho interesse</a>
 </div>
-<div><p class="price" style="font-size:2.2rem">R$ 1.500</p><p style="color:var(--mut)">Unidade única. Chame no WhatsApp para confirmar disponibilidade.</p></div>
+<div><p class="price">R$ 1.500</p><p style="color:var(--mut)">Unidade única. Chame no WhatsApp para confirmar disponibilidade.</p></div>
 </div></div></section>
 
 <section id="avaliacoes"><div class="wrap">
+<p class="kicker">Reputação</p>
 <h2>Avaliações de clientes</h2>
 <p class="sub">Veja o que os clientes dizem sobre a Aguiar Informática nas avaliações do Google — e, se já foi atendido, sua avaliação ajuda muito.</p>
-<a class="btn blue" target="_blank" rel="noopener" href="https://www.google.com/search?q=Aguiar+Inform%C3%A1tica+S%C3%A3o+Jos%C3%A9+SC">Ver avaliações no Google</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=Aguiar+Inform%C3%A1tica+S%C3%A3o+Jos%C3%A9+SC">Ver avaliações no Google</a>
 </div></section>
 
 <section id="faq"><div class="wrap">
+<p class="kicker">Tire suas dúvidas</p>
 <h2>Dúvidas frequentes</h2>
 <details><summary>Vocês fazem orçamento pelo WhatsApp?</summary><p>Sim. Chame no (48) 99189-0567, descreva o problema e, se possível, envie fotos ou vídeo. O valor final é confirmado após o diagnóstico, sempre com sua aprovação antes do serviço.</p></details>
 <details><summary>Qual o horário de funcionamento?</summary><p>Aberto todos os dias: segunda a sexta das 8h às 18h, sábado e domingo das 12h às 18h.</p></details>
@@ -169,17 +209,25 @@ footer{padding-bottom:24px}
 </div></section>
 
 <section id="contato"><div class="wrap">
+<p class="kicker">Fale conosco</p>
 <h2>Contato</h2>
 <div class="contact">
-<div class="card"><h3>WhatsApp</h3><p>(48) 99189-0567</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Aguiar%20Inform%C3%A1tica.">Conversar agora</a></div>
-<div class="card"><h3>Endereço</h3><p>R. Lourival Luiz Gomes, 116 - Areias<br>São José/SC · CEP 88113-835</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Lourival+Luiz+Gomes%2C+116+-+Areias%2C+S%C3%A3o+Jos%C3%A9+-+SC%2C+88113-835">Como chegar</a></div>
-<div class="card"><h3>Horário</h3><p>Segunda a sexta: 8h–18h<br>Sábado e domingo: 12h–18h<br><strong>Aberto todos os dias</strong></p></div>
+<div class="card"><h3>WhatsApp</h3><p>(48) 99189-0567</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Aguiar%20Inform%C3%A1tica.">Conversar agora</a></div>
+<div class="card"><h3>Endereço</h3><p>R. Lourival Luiz Gomes, 116 - Areias<br>São José/SC · CEP 88113-835</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Lourival+Luiz+Gomes%2C+116+-+Areias%2C+S%C3%A3o+Jos%C3%A9+-+SC%2C+88113-835">Como chegar →</a></div>
+<div class="card"><h3>Horário</h3><p>Segunda a sexta: 8h–18h<br>Sábado e domingo: 12h–18h<br><strong style="color:#fff">Aberto todos os dias</strong></p></div>
 <div class="card"><h3>E-mail e Instagram</h3><p><a href="mailto:suporte@aguiarinformatica.com.br">suporte@aguiarinformatica.com.br</a><br><a target="_blank" rel="noopener" href="https://www.instagram.com/aguiarcomputing/">@aguiarcomputing</a></p></div>
-</div></div></section>
+</div>
+<div class="cta-final" style="margin-top:44px">
+<p class="kicker" style="justify-content:center">Pronto pra resolver?</p>
+<h2>Chame agora e peça seu orçamento</h2>
+<p>Atendimento todos os dias em Areias, São José/SC. Conte o problema pelo WhatsApp e receba a estimativa sem compromisso.</p>
+<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento.">Chamar no WhatsApp</a>
+</div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
-<p><strong>Aguiar Informática</strong> · R. Lourival Luiz Gomes, 116 - Areias, São José/SC, 88113-835 · WhatsApp (48) 99189-0567</p>
+<p><strong style="color:#fff">Aguiar Informática</strong> · R. Lourival Luiz Gomes, 116 - Areias, São José/SC, 88113-835 · WhatsApp (48) 99189-0567</p>
 <p>© <span id="ano">2026</span> Aguiar Informática. Todos os direitos reservados.</p>
 </div></footer>
 <a class="float" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." aria-label="Conversar no WhatsApp">WhatsApp</a>
