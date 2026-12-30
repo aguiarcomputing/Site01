@@ -65,6 +65,11 @@ header{margin-bottom:26px}
 .acoes button,.acoes a{flex:1 1 calc(50% - 8px)}
 .equip{padding:16px}
 }
+
+.link-btn{background:none;border:0;color:#9CC8FF;font:inherit;font-weight:700;cursor:pointer;padding:12px 4px;min-height:48px;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+.link-btn:disabled{opacity:.55;cursor:wait}
+.acoes-topo{display:flex;gap:10px;flex-wrap:wrap}
+.senha-box{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
 </style>
 </head>
 <body>
@@ -87,8 +92,25 @@ header{margin-bottom:26px}
 <label for="login-senha">Senha</label>
 <input id="login-senha" type="password" autocomplete="current-password" required>
 <button class="btn blue" type="submit">Entrar</button>
+<button id="btn-esqueci" class="link-btn" type="button">Esqueci minha senha</button>
 </form>
 <div id="auth-msg" class="msg" role="status"></div>
+</section>
+
+
+<!-- Recuperação de senha (link do e-mail) -->
+<section id="recuperacao" class="card hidden">
+<h2>Definir nova senha</h2>
+<p class="sub" style="margin-bottom:6px">Você abriu o link de recuperação. Escolha uma nova senha para sua conta.</p>
+<form id="form-nova-senha">
+<label for="nova-senha">Nova senha (mínimo 6 caracteres)</label>
+<input id="nova-senha" type="password" autocomplete="new-password" minlength="6" required>
+<label for="nova-senha-confirma">Confirmar nova senha</label>
+<input id="nova-senha-confirma" type="password" autocomplete="new-password" minlength="6" required>
+<button class="btn blue" type="submit">Salvar nova senha</button>
+</form>
+<div id="rec-msg" class="msg" role="status"></div>
+<button id="btn-voltar-login" class="link-btn" type="button">Voltar para entrar</button>
 </section>
 
 <!-- Sem acesso -->
@@ -103,8 +125,19 @@ header{margin-bottom:26px}
 <div class="card">
 <div class="topo">
 <div><h2 style="margin:0">Equipamentos cadastrados</h2><p class="sub" style="margin:4px 0 0" id="meu-email"></p></div>
-<button id="btn-sair" class="btn ghost" type="button" style="margin:0">Sair</button>
+<div class="acoes-topo"><button id="btn-trocar-senha" class="btn ghost" type="button" style="margin:0">Trocar senha</button>
+<button id="btn-sair" class="btn ghost" type="button" style="margin:0">Sair</button></div>
 </div>
+
+<form id="form-trocar-senha" class="senha-box hidden">
+<label for="troca-senha">Nova senha (mínimo 6 caracteres)</label>
+<input id="troca-senha" type="password" autocomplete="new-password" minlength="6" required>
+<label for="troca-senha-confirma">Confirmar nova senha</label>
+<input id="troca-senha-confirma" type="password" autocomplete="new-password" minlength="6" required>
+<button class="btn blue" type="submit">Salvar nova senha</button>
+</form>
+<div id="troca-msg" class="msg" role="status"></div>
+
 <div class="filtros">
 <div><label for="busca">Buscar por cliente ou modelo</label>
 <input id="busca" type="search" placeholder="Ex.: Maria ou Samsung Book" autocomplete="off"></div>
@@ -169,6 +202,69 @@ $("form-login").addEventListener("submit", async e => {
   });
   if (error) mostrarMsg($("auth-msg"), "E-mail ou senha incorretos. Confira e tente de novo.", false);
   btn.disabled = false;
+});
+
+
+// Recuperação / troca de senha
+let modoRecuperacao = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
+
+function validarNovaSenha(senha, confirma, msgEl) {
+  if (!senha || senha.length < 6) { mostrarMsg(msgEl, "A nova senha precisa ter pelo menos 6 caracteres.", false); return false; }
+  if (senha !== confirma) { mostrarMsg(msgEl, "As senhas não conferem. Digite a mesma senha nos dois campos.", false); return false; }
+  return true;
+}
+
+$("btn-esqueci").onclick = async () => {
+  const email = $("login-email").value.trim();
+  if (!email) { mostrarMsg($("auth-msg"), "Informe seu e-mail no campo acima e toque em Esqueci minha senha.", false); $("login-email").focus(); return; }
+  const btn = $("btn-esqueci"); btn.disabled = true;
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/admin.html" });
+  mostrarMsg($("auth-msg"), error
+    ? "Não foi possível enviar o e-mail de recuperação: " + error.message
+    : "Se houver uma conta com esse e-mail, enviamos um link para você criar uma nova senha. Confira sua caixa de entrada e o spam.", !error);
+  btn.disabled = false;
+};
+
+$("form-nova-senha").addEventListener("submit", async e => {
+  e.preventDefault();
+  const senha = $("nova-senha").value, confirma = $("nova-senha-confirma").value;
+  if (!validarNovaSenha(senha, confirma, $("rec-msg"))) return;
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password: senha });
+  btn.disabled = false;
+  if (error) { mostrarMsg($("rec-msg"), "Não foi possível salvar a nova senha: " + error.message + " Peça um novo link em Esqueci minha senha.", false); return; }
+  e.target.reset();
+  modoRecuperacao = false;
+  history.replaceState(null, "", location.pathname + location.search);
+  const { data } = await sb.auth.getSession();
+  atualizarTela(data.session);
+  mostrarMsg($("troca-msg"), "Senha alterada com sucesso! Você já está dentro da sua conta.", true);
+});
+
+$("btn-voltar-login").onclick = async () => {
+  modoRecuperacao = false;
+  history.replaceState(null, "", location.pathname + location.search);
+  const { data } = await sb.auth.getSession();
+  atualizarTela(data.session);
+};
+
+$("btn-trocar-senha").onclick = () => {
+  const form = $("form-trocar-senha");
+  form.classList.toggle("hidden");
+  if (!form.classList.contains("hidden")) $("troca-senha").focus();
+};
+
+$("form-trocar-senha").addEventListener("submit", async e => {
+  e.preventDefault();
+  const senha = $("troca-senha").value, confirma = $("troca-senha-confirma").value;
+  if (!validarNovaSenha(senha, confirma, $("troca-msg"))) return;
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password: senha });
+  btn.disabled = false;
+  if (error) { mostrarMsg($("troca-msg"), "Não foi possível trocar a senha: " + error.message, false); return; }
+  e.target.reset();
+  e.target.classList.add("hidden");
+  mostrarMsg($("troca-msg"), "Senha alterada com sucesso!", true);
 });
 
 // Logout
@@ -270,9 +366,11 @@ function atualizarTela(session) {
   const email = session?.user?.email?.toLowerCase() || "";
   const logado = !!session;
   const admin = logado && email === ADMIN_EMAIL;
-  $("auth").classList.toggle("hidden", logado);
-  $("sem-acesso").classList.toggle("hidden", !logado || admin);
-  $("painel").classList.toggle("hidden", !admin);
+  $("recuperacao").classList.toggle("hidden", !modoRecuperacao);
+  $("auth").classList.toggle("hidden", logado || modoRecuperacao);
+  $("sem-acesso").classList.toggle("hidden", !logado || admin || modoRecuperacao);
+  $("painel").classList.toggle("hidden", !admin || modoRecuperacao);
+  if (modoRecuperacao) return;
   if (admin) {
     $("meu-email").textContent = session.user.email;
     carregar();
@@ -280,7 +378,7 @@ function atualizarTela(session) {
 }
 
 sb.auth.getSession().then(({ data }) => atualizarTela(data.session));
-sb.auth.onAuthStateChange((_evento, session) => atualizarTela(session));
+sb.auth.onAuthStateChange((evento, session) => { if (evento === "PASSWORD_RECOVERY") modoRecuperacao = true; atualizarTela(session); });
 </script>
 </body>
 </html>
