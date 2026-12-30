@@ -84,6 +84,16 @@ textarea{resize:vertical;min-height:96px}
 .qr{background:#fff;border-radius:14px;padding:14px;max-width:240px;margin:16px auto}
 .qr img{width:100%;height:auto;display:block}
 .segredo{word-break:break-all;background:#060F1D;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#9CC8FF;font-family:ui-monospace,monospace}
+.alerta-estoque{display:block;background:#3a2a08;border:1px solid #FFC107;color:#FFE9A8;padding:12px 16px;border-radius:12px;margin-bottom:16px;font-weight:700}
+.prod-foto{width:100%;max-height:220px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin:10px 0}
+.fotos-preview{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.foto-thumb{position:relative;width:104px}
+.foto-thumb img{width:104px;height:78px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.foto-thumb .principal{position:absolute;top:4px;left:4px;background:var(--blue,#0878FF);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:999px}
+.foto-thumb button{min-height:40px;width:100%;margin-top:5px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;font-size:.8rem;cursor:pointer}
+.status.pausado{background:rgba(255,193,7,.14);border-color:rgba(255,193,7,.5);color:#FFD97A}
+.status.rascunho{background:rgba(154,167,184,.12);border-color:rgba(154,167,184,.4);color:var(--mut)}
+.status.esgotado{background:rgba(255,122,122,.14);border-color:rgba(255,122,122,.5);color:#ffb3b3}
 .codigo{letter-spacing:.35em;text-align:center;font-size:1.3rem!important;font-weight:800}
 </style>
 </head>
@@ -242,6 +252,54 @@ textarea{resize:vertical;min-height:96px}
 <button id="btn-cancelar-edicao" class="btn ghost" type="button">Cancelar</button>
 </form>
 <div id="editar-msg" class="msg" role="status"></div>
+</div>
+
+
+<div class="card" id="card-produtos">
+<h2>Produtos da loja</h2>
+<p class="sub">Produtos usados e novos da vitrine. Ativo/esgotado aparece no site; pausado/rascunho fica oculto. Preço de custo só você vê.</p>
+<div id="alerta-estoque"></div>
+<form id="form-produto">
+<input id="prod-id" type="hidden">
+<div class="grade">
+<div><label for="prod-nome">Nome do produto *</label><input id="prod-nome" required maxlength="200" placeholder="Ex.: Notebook Samsung Book i3"></div>
+<div><label for="prod-sku">SKU (código interno)</label><input id="prod-sku" maxlength="80" placeholder="Ex.: NB-001"></div>
+<div><label for="prod-categoria">Categoria</label><input id="prod-categoria" maxlength="120" placeholder="Ex.: Notebooks usados"></div>
+<div><label for="prod-marca">Marca / fabricante</label><input id="prod-marca" maxlength="120" placeholder="Ex.: Samsung"></div>
+<div><label for="prod-status">Status</label><select id="prod-status"><option value="ativo">Ativo (na vitrine)</option><option value="esgotado">Esgotado (na vitrine)</option><option value="pausado">Pausado (oculto)</option><option value="rascunho">Rascunho (oculto)</option></select></div>
+<div><label for="prod-slug">Slug (URL amigável)</label><input id="prod-slug" maxlength="160" placeholder="ex.: notebook-samsung-book"></div>
+<div><label for="prod-preco">Preço de venda (R$) *</label><input id="prod-preco" type="number" min="0" step="0.01" required inputmode="decimal"></div>
+<div><label for="prod-preco-promo">Preço promocional (R$)</label><input id="prod-preco-promo" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Opcional"></div>
+<div><label for="prod-preco-custo">Preço de custo (R$, só admin)</label><input id="prod-preco-custo" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Opcional"></div>
+<div><label for="prod-estoque">Estoque</label><input id="prod-estoque" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
+<div><label for="prod-estoque-min">Alerta de estoque mínimo</label><input id="prod-estoque-min" type="number" min="0" step="1" value="1" inputmode="numeric"></div>
+<div><label for="prod-peso">Peso (kg)</label><input id="prod-peso" type="number" min="0" step="0.001" inputmode="decimal" placeholder="Ex.: 1.800"></div>
+<div><label for="prod-dimensoes">Dimensões (AxLxC cm)</label><input id="prod-dimensoes" maxlength="120" placeholder="Ex.: 5x38x26"></div>
+<div><label for="prod-prazo">Prazo de manuseio (dias)</label><input id="prod-prazo" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 1"></div>
+<div><label for="prod-foto">Foto principal (URL https, opcional)</label><input id="prod-foto" type="url" maxlength="1000" placeholder="https://..."></div>
+<div><label for="prod-fotos-upload">Fotos do produto (até 3, upload)</label><input id="prod-fotos-upload" type="file" accept="image/*" multiple>
+<input id="prod-foto-trocar" type="file" accept="image/*" class="hidden">
+<p class="sub">A primeira foto é a principal. Toque em Remover ou Trocar em cada miniatura.</p>
+<div id="fotos-preview" class="fotos-preview"></div></div>
+<div><label for="prod-video">Vídeo (URL)</label><input id="prod-video" type="url" maxlength="1000" placeholder="https://youtube.com/..."></div>
+<div><label for="prod-ncm">NCM (fiscal)</label><input id="prod-ncm" maxlength="20" placeholder="Ex.: 8471.30.12"></div>
+<div><label for="prod-seo-titulo">Título SEO</label><input id="prod-seo-titulo" maxlength="200"></div>
+</div>
+<label for="prod-desc-curta">Descrição curta</label>
+<textarea id="prod-desc-curta" maxlength="500" placeholder="Resumo que aparece no card da loja"></textarea>
+<label for="prod-desc-completa">Descrição completa</label>
+<textarea id="prod-desc-completa" maxlength="5000" placeholder="Detalhes, compatibilidade, garantia, retirada/entrega"></textarea>
+<label for="prod-seo-descricao">Meta descrição SEO</label>
+<textarea id="prod-seo-descricao" maxlength="500"></textarea>
+<button class="btn blue" type="submit" id="btn-produto-salvar">Cadastrar produto</button>
+<button class="btn ghost hidden" type="button" id="btn-produto-cancelar">Cancelar edição</button>
+</form>
+<div id="produto-msg" class="msg" role="status"></div>
+<div class="filtros" style="margin-top:22px">
+<div><label for="busca-produto">Buscar produto</label><input id="busca-produto" type="search" placeholder="Nome, SKU, marca ou categoria" maxlength="120"></div>
+<div><label for="filtro-produto-status">Status</label><select id="filtro-produto-status"><option value="">Todos</option><option value="ativo">Ativo</option><option value="esgotado">Esgotado</option><option value="pausado">Pausado</option><option value="rascunho">Rascunho</option></select></div>
+</div>
+<div id="lista-produtos" style="margin-top:16px"><p class="sub">Carregando…</p></div>
 </div>
 
 <div class="card">
@@ -607,6 +665,184 @@ async function alternarPapel(btn) {
   carregarUsuarios();
 }
 
+
+// Produtos da loja
+let produtos = [];
+const PROD_STATUS = ["ativo","esgotado","pausado","rascunho"];
+function moeda(v){ return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function urlSegura(u){ try{ const x=new URL(u); return x.protocol==="https:" ? x.href : null; }catch(e){ return null; } }
+function numOuNull(id){ const v=$(id).value.trim(); return v==="" ? null : Number(v); }
+function txtOuNull(id){ const v=$(id).value.trim(); return v==="" ? null : v; }
+let fotosAtuais=[]; let fotoTrocarIndice=-1;
+function fotosDoProduto(p){ const f=Array.isArray(p?.fotos)?p.fotos.filter(u=>urlSegura(u||"")):[]; if(!f.length && p?.foto_url && urlSegura(p.foto_url)) f.push(p.foto_url); return f.slice(0,3); }
+function renderizarFotosPreview(){
+  const box=$("fotos-preview");
+  box.innerHTML=fotosAtuais.map((u,i)=>`<div class="foto-thumb"><img src="${esc(u)}" alt="Foto ${i+1} do produto">${i===0?'<span class="principal">Principal</span>':""}<button type="button" data-foto-trocar="${i}">Trocar</button><button type="button" data-foto-remover="${i}">Remover</button></div>`).join("") || '<p class="sub">Nenhuma foto ainda.</p>';
+  box.querySelectorAll("button[data-foto-remover]").forEach(b=>b.onclick=()=>removerFoto(Number(b.dataset.fotoRemover)));
+  box.querySelectorAll("button[data-foto-trocar]").forEach(b=>b.onclick=()=>{ fotoTrocarIndice=Number(b.dataset.fotoTrocar); $("prod-foto-trocar").click(); });
+}
+async function apagarDoStorage(url){
+  const marca="/storage/v1/object/public/produtos/"; const i=(url||"").indexOf(marca);
+  if(i<0) return;
+  try{ await sb.storage.from("produtos").remove([decodeURIComponent(url.slice(i+marca.length))]); }catch(e){}
+}
+async function removerFoto(i){
+  const url=fotosAtuais[i]; fotosAtuais.splice(i,1);
+  $("prod-foto").value=fotosAtuais[0]||""; renderizarFotosPreview();
+  await apagarDoStorage(url);
+}
+function redimensionarFoto(arquivo){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(); const objUrl=URL.createObjectURL(arquivo);
+    img.onload=()=>{
+      const escala=Math.min(1,1200/Math.max(img.width,img.height));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.round(img.width*escala); canvas.height=Math.round(img.height*escala);
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      URL.revokeObjectURL(objUrl);
+      canvas.toBlob(b=>b?resolve(b):reject(new Error("Não foi possível processar a imagem.")),"image/jpeg",0.85);
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(objUrl); reject(new Error("Não consegui ler essa foto (formato não suportado no navegador). Tenta outra foto ou uma captura de tela dela.")); };
+    img.src=objUrl;
+  });
+}
+async function enviarFoto(arquivo){
+  if(!arquivo.type.startsWith("image/")) throw new Error("Selecione apenas arquivos de imagem.");
+  const blob=await redimensionarFoto(arquivo);
+  const caminho=Date.now()+"-"+Math.random().toString(36).slice(2,10)+".jpg";
+  const { error }=await sb.storage.from("produtos").upload(caminho,blob,{contentType:"image/jpeg",upsert:false});
+  if(error) throw error;
+  return sb.storage.from("produtos").getPublicUrl(caminho).data.publicUrl;
+}
+$("prod-fotos-upload").addEventListener("change",async e=>{
+  const arquivos=[...e.target.files]; e.target.value="";
+  if(!arquivos.length) return;
+  if(fotosAtuais.length+arquivos.length>3){ mostrarMsg($("produto-msg"),"Máximo de 3 fotos por produto. Remova uma antes de adicionar outra.",false); return; }
+  mostrarMsg($("produto-msg"),"Enviando foto(s)…",true);
+  try{
+    for(const a of arquivos) fotosAtuais.push(await enviarFoto(a));
+    $("prod-foto").value=fotosAtuais[0]||""; renderizarFotosPreview();
+    mostrarMsg($("produto-msg"),"Foto(s) enviada(s)! Salve o produto para publicar.",true);
+  }catch(err){ renderizarFotosPreview(); mostrarMsg($("produto-msg"),"Erro no upload: "+err.message,false); }
+});
+$("prod-foto-trocar").addEventListener("change",async e=>{
+  const arquivo=e.target.files[0]; e.target.value="";
+  if(!arquivo||fotoTrocarIndice<0) return;
+  mostrarMsg($("produto-msg"),"Trocando foto…",true);
+  try{
+    const antiga=fotosAtuais[fotoTrocarIndice];
+    fotosAtuais[fotoTrocarIndice]=await enviarFoto(arquivo);
+    $("prod-foto").value=fotosAtuais[0]||""; renderizarFotosPreview(); await apagarDoStorage(antiga);
+    mostrarMsg($("produto-msg"),"Foto trocada! Salve o produto para publicar.",true);
+  }catch(err){ mostrarMsg($("produto-msg"),"Erro no upload: "+err.message,false); }
+  fotoTrocarIndice=-1;
+});
+
+async function carregarProdutos(){
+  const lista=$("lista-produtos");
+  const { data, error } = await sb.from("produtos").select("*").order("created_at",{ascending:false});
+  if(error){ lista.innerHTML="<p class='sub'>Erro ao carregar produtos: "+esc(error.message)+"</p>"; return; }
+  produtos=data||[];
+  renderizarProdutos();
+}
+function renderizarProdutos(){
+  const termo=$("busca-produto").value.trim().toLowerCase();
+  const filtro=$("filtro-produto-status").value;
+  const baixos=produtos.filter(p=>p.status==="ativo" && Number(p.estoque)<=Number(p.estoque_minimo));
+  $("alerta-estoque").innerHTML = baixos.length
+    ? "<span class='alerta-estoque'>⚠️ Estoque baixo: "+baixos.map(p=>esc(p.nome)+" ("+esc(p.estoque)+" un.)").join(" · ")+"</span>" : "";
+  const visiveis=produtos.filter(p=>{
+    if(filtro && p.status!==filtro) return false;
+    if(!termo) return true;
+    return [p.nome,p.sku,p.marca,p.categoria].some(v=>(v||"").toLowerCase().includes(termo));
+  });
+  const lista=$("lista-produtos");
+  if(!produtos.length){ lista.innerHTML="<p class='sub'>Nenhum produto cadastrado ainda.</p>"; return; }
+  if(!visiveis.length){ lista.innerHTML="<p class='sub'>Nada encontrado para essa busca/filtro.</p>"; return; }
+  lista.innerHTML=visiveis.map(p=>{
+    const foto=urlSegura(p.foto_url||"");
+    const promo=p.preco_promocional!=null && Number(p.preco_promocional)<Number(p.preco);
+    const baixo=p.status==="ativo" && Number(p.estoque)<=Number(p.estoque_minimo);
+    return `
+    <article class="equip">
+      <div class="topo"><h3>${esc(p.nome)}</h3><span class="status ${esc(p.status)}">${esc(p.status)}</span></div>
+      ${foto?`<img class="prod-foto" src="${esc(foto)}" alt="${esc(p.nome)}" loading="lazy">`:""}
+      <p>${p.sku?"SKU "+esc(p.sku)+" · ":""}${p.marca?esc(p.marca)+" · ":""}${esc(p.categoria||"Sem categoria")}</p>
+      ${p.descricao_curta?`<p>${esc(p.descricao_curta)}</p>`:""}
+      <p><b style="color:#fff">${promo?moeda(p.preco_promocional):moeda(p.preco)}</b>${promo?" <s>"+moeda(p.preco)+"</s>":""}${p.preco_custo!=null?" · custo "+moeda(p.preco_custo):""} · estoque ${esc(p.estoque)}${baixo?" ⚠️ baixo (mín. "+esc(p.estoque_minimo)+")":""}</p>
+      <div class="acoes">
+        <button type="button" class="editar" data-prod-editar="${esc(p.id)}">Editar</button>
+        <button type="button" class="excluir" data-prod-excluir="${esc(p.id)}">Excluir</button>
+      </div>
+    </article>`;
+  }).join("");
+  lista.querySelectorAll("button[data-prod-editar]").forEach(b=>b.onclick=()=>abrirEdicaoProduto(b.dataset.prodEditar));
+  lista.querySelectorAll("button[data-prod-excluir]").forEach(b=>b.onclick=()=>excluirProduto(b));
+}
+$("busca-produto").addEventListener("input",renderizarProdutos);
+$("filtro-produto-status").addEventListener("change",renderizarProdutos);
+
+function limparFormProduto(){
+  $("form-produto").reset(); $("prod-id").value=""; fotosAtuais=[]; renderizarFotosPreview();
+  $("prod-estoque").value=1; $("prod-estoque-min").value=1; $("prod-status").value="ativo";
+  $("btn-produto-salvar").textContent="Cadastrar produto";
+  $("btn-produto-cancelar").classList.add("hidden");
+}
+$("btn-produto-cancelar").onclick=limparFormProduto;
+function abrirEdicaoProduto(id){
+  const p=produtos.find(x=>x.id===id); if(!p) return;
+  const set=(i,v)=>{$(i).value=v??"";};
+  set("prod-id",p.id); set("prod-nome",p.nome); set("prod-sku",p.sku); set("prod-categoria",p.categoria);
+  set("prod-marca",p.marca); set("prod-status",PROD_STATUS.includes(p.status)?p.status:"rascunho");
+  set("prod-slug",p.slug); set("prod-preco",p.preco); set("prod-preco-promo",p.preco_promocional);
+  set("prod-preco-custo",p.preco_custo); set("prod-estoque",p.estoque); set("prod-estoque-min",p.estoque_minimo);
+  set("prod-peso",p.peso_kg); set("prod-dimensoes",p.dimensoes); set("prod-prazo",p.prazo_manuseio);
+  set("prod-foto",p.foto_url); fotosAtuais=fotosDoProduto(p); renderizarFotosPreview(); set("prod-video",p.video_url); set("prod-ncm",p.ncm);
+  set("prod-seo-titulo",p.seo_titulo); set("prod-desc-curta",p.descricao_curta);
+  set("prod-desc-completa",p.descricao_completa); set("prod-seo-descricao",p.seo_descricao);
+  $("btn-produto-salvar").textContent="Salvar alterações";
+  $("btn-produto-cancelar").classList.remove("hidden");
+  $("card-produtos").scrollIntoView({behavior:"smooth",block:"start"});
+  $("prod-nome").focus();
+}
+$("form-produto").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=$("btn-produto-salvar"); btn.disabled=true;
+  const dados={
+    nome:$("prod-nome").value.trim(), sku:txtOuNull("prod-sku"),
+    categoria:txtOuNull("prod-categoria"), marca:txtOuNull("prod-marca"),
+    status:$("prod-status").value, slug:txtOuNull("prod-slug"),
+    preco:Number($("prod-preco").value||0), preco_promocional:numOuNull("prod-preco-promo"),
+    preco_custo:numOuNull("prod-preco-custo"),
+    estoque:Number($("prod-estoque").value||0), estoque_minimo:Number($("prod-estoque-min").value||0),
+    peso_kg:numOuNull("prod-peso"), dimensoes:txtOuNull("prod-dimensoes"),
+    prazo_manuseio:numOuNull("prod-prazo"), fotos:fotosAtuais.length?fotosAtuais.slice(0,3):(txtOuNull("prod-foto")?[txtOuNull("prod-foto")]:[]), foto_url:fotosAtuais[0]||txtOuNull("prod-foto"),
+    video_url:txtOuNull("prod-video"), ncm:txtOuNull("prod-ncm"),
+    seo_titulo:txtOuNull("prod-seo-titulo"), descricao_curta:txtOuNull("prod-desc-curta"),
+    descricao_completa:txtOuNull("prod-desc-completa"), seo_descricao:txtOuNull("prod-seo-descricao")
+  };
+  if(dados.foto_url && !urlSegura(dados.foto_url)){ mostrarMsg($("produto-msg"),"A foto precisa ser uma URL https válida.",false); btn.disabled=false; return; }
+  if(dados.preco_promocional!=null && dados.preco_promocional>=dados.preco){ mostrarMsg($("produto-msg"),"Preço promocional precisa ser menor que o preço de venda.",false); btn.disabled=false; return; }
+  const id=$("prod-id").value;
+  const { error } = id
+    ? await sb.from("produtos").update(dados).eq("id",id)
+    : await sb.from("produtos").insert(dados);
+  btn.disabled=false;
+  if(error){ mostrarMsg($("produto-msg"),"Não foi possível salvar o produto: "+error.message,false); return; }
+  mostrarMsg($("produto-msg"),"Produto "+dados.nome+" salvo!"+(dados.status==="ativo"||dados.status==="esgotado"?" Já aparece na loja do site.":" Fica oculto até ativar."),true);
+  limparFormProduto(); carregarProdutos();
+});
+async function excluirProduto(btn){
+  const p=produtos.find(x=>x.id===btn.dataset.prodExcluir); if(!p) return;
+  if(!confirm("Excluir o produto "+p.nome+"? Essa ação não tem volta.")) return;
+  btn.disabled=true;
+  const { error } = await sb.from("produtos").delete().eq("id",p.id);
+  if(error){ mostrarMsg($("produto-msg"),"Não foi possível excluir: "+error.message,false); btn.disabled=false; return; }
+  if($("prod-id").value===p.id) limparFormProduto();
+  mostrarMsg($("produto-msg"),"Produto excluído.",true);
+  carregarProdutos();
+}
+
 async function atualizarTela(session) {
   const logado = !!session;
   meuId = session?.user?.id || null;
@@ -633,6 +869,7 @@ async function atualizarTela(session) {
     $("meu-email").textContent = session.user.email + " · administrador";
     carregar();
     carregarUsuarios();
+    carregarProdutos();
     carregarMfa();
   }
 }
