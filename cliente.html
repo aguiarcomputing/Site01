@@ -66,6 +66,14 @@ header{margin-bottom:26px}
 .link-btn:disabled{opacity:.55;cursor:wait}
 .acoes-topo{display:flex;gap:10px;flex-wrap:wrap}
 .senha-box{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
+
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:18px;color:var(--mut)}
+.consent input{width:24px;height:24px;min-height:24px;flex:0 0 24px;margin-top:2px;accent-color:var(--acc)}
+.consent label{margin:0;font-weight:500}
+.qr{background:#fff;border-radius:14px;padding:14px;max-width:240px;margin:16px auto}
+.qr img{width:100%;height:auto;display:block}
+.segredo{word-break:break-all;background:#060F1D;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:#9CC8FF;font-family:ui-monospace,monospace}
+.codigo{letter-spacing:.35em;text-align:center;font-size:1.3rem!important;font-weight:800}
 </style>
 </head>
 <body>
@@ -88,22 +96,27 @@ header{margin-bottom:26px}
 
 <form id="form-login">
 <label for="login-email">E-mail</label>
-<input id="login-email" type="email" autocomplete="email" required>
+<input id="login-email" type="email" autocomplete="email" required maxlength="254">
 <label for="login-senha">Senha</label>
-<input id="login-senha" type="password" autocomplete="current-password" required>
+<input id="login-senha" type="password" autocomplete="current-password" required maxlength="72">
 <button class="btn blue" type="submit">Entrar</button>
 <button id="btn-esqueci" class="link-btn" type="button">Esqueci minha senha</button>
 </form>
 
 <form id="form-cadastro" class="hidden">
 <label for="cad-nome">Nome completo</label>
-<input id="cad-nome" type="text" autocomplete="name" required>
+<input id="cad-nome" type="text" autocomplete="name" required maxlength="120">
 <label for="cad-whatsapp">WhatsApp (com DDD)</label>
-<input id="cad-whatsapp" type="tel" autocomplete="tel" placeholder="(48) 99999-9999" required>
+<input id="cad-whatsapp" type="tel" autocomplete="tel" placeholder="(48) 99999-9999" required maxlength="20">
 <label for="cad-email">E-mail</label>
-<input id="cad-email" type="email" autocomplete="email" required>
-<label for="cad-senha">Senha (mínimo 6 caracteres)</label>
-<input id="cad-senha" type="password" autocomplete="new-password" minlength="6" required>
+<input id="cad-email" type="email" autocomplete="email" required maxlength="254">
+<label for="cad-senha">Senha (mínimo 8 caracteres)</label>
+<input id="cad-senha" type="password" autocomplete="new-password" minlength="8" required maxlength="72">
+
+<div class="consent">
+<input id="cad-lgpd" type="checkbox" required maxlength="160">
+<label for="cad-lgpd">Concordo com uso dos meus dados para atendimento, conforme a <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.</label>
+</div>
 <button class="btn" type="submit">Criar conta</button>
 </form>
 
@@ -117,14 +130,28 @@ header{margin-bottom:26px}
 <h2>Definir nova senha</h2>
 <p class="sub" style="margin-bottom:6px">Você abriu o link de recuperação. Escolha uma nova senha para sua conta.</p>
 <form id="form-nova-senha">
-<label for="nova-senha">Nova senha (mínimo 6 caracteres)</label>
-<input id="nova-senha" type="password" autocomplete="new-password" minlength="6" required>
+<label for="nova-senha">Nova senha (mínimo 8 caracteres)</label>
+<input id="nova-senha" type="password" autocomplete="new-password" minlength="8" required maxlength="72">
 <label for="nova-senha-confirma">Confirmar nova senha</label>
-<input id="nova-senha-confirma" type="password" autocomplete="new-password" minlength="6" required>
+<input id="nova-senha-confirma" type="password" autocomplete="new-password" minlength="8" required maxlength="72">
 <button class="btn blue" type="submit">Salvar nova senha</button>
 </form>
 <div id="rec-msg" class="msg" role="status"></div>
 <button id="btn-voltar-login" class="link-btn" type="button">Voltar para entrar</button>
+</section>
+
+
+<!-- Verificação em duas etapas no login -->
+<section id="mfa-login" class="card hidden">
+<h2>Verificação em duas etapas</h2>
+<p class="sub" style="margin-bottom:6px">Sua conta tem autenticação em duas etapas. Abra o app autenticador e digite o código de 6 dígitos.</p>
+<form id="form-mfa-login">
+<label for="mfa-login-codigo">Código do app autenticador</label>
+<input id="mfa-login-codigo" class="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+<button class="btn blue" type="submit">Confirmar código</button>
+</form>
+<div id="mfa-login-msg" class="msg" role="status"></div>
+<button id="btn-mfa-sair" class="link-btn" type="button">Sair e entrar com outra conta</button>
 </section>
 
 <!-- Logado -->
@@ -137,13 +164,33 @@ header{margin-bottom:26px}
 </div>
 
 <form id="form-trocar-senha" class="senha-box hidden">
-<label for="troca-senha">Nova senha (mínimo 6 caracteres)</label>
-<input id="troca-senha" type="password" autocomplete="new-password" minlength="6" required>
+<label for="troca-senha">Nova senha (mínimo 8 caracteres)</label>
+<input id="troca-senha" type="password" autocomplete="new-password" minlength="8" required maxlength="72">
 <label for="troca-senha-confirma">Confirmar nova senha</label>
-<input id="troca-senha-confirma" type="password" autocomplete="new-password" minlength="6" required>
+<input id="troca-senha-confirma" type="password" autocomplete="new-password" minlength="8" required maxlength="72">
 <button class="btn blue" type="submit">Salvar nova senha</button>
 </form>
 <div id="troca-msg" class="msg" role="status"></div>
+</div>
+
+<div class="card" id="card-seguranca">
+<h2>Segurança da conta</h2>
+<p class="sub">Autenticação em duas etapas (MFA) opcional: além da senha, pede um código do app autenticador (Google Authenticator, Microsoft Authenticator etc.) ao entrar.</p>
+<div id="mfa-status"><p class="sub">Verificando…</p></div>
+<button id="btn-mfa-ativar" class="btn blue hidden" type="button">Ativar verificação em duas etapas</button>
+<div id="mfa-enroll" class="hidden">
+<p class="sub" style="margin-bottom:6px">1. Escaneie o QR code com o app autenticador. 2. Digite o código de 6 dígitos que o app mostrar.</p>
+<div class="qr"><img id="mfa-qr" alt="QR code para configurar o app autenticador"></div>
+<p class="sub" style="margin-bottom:6px">Sem câmera? Digite esta chave no app:</p>
+<p class="segredo" id="mfa-segredo"></p>
+<form id="form-mfa-enroll">
+<label for="mfa-enroll-codigo">Código de 6 dígitos</label>
+<input id="mfa-enroll-codigo" class="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+<button class="btn" type="submit">Confirmar e ativar</button>
+<button id="btn-mfa-cancelar" class="btn ghost" type="button">Cancelar</button>
+</form>
+</div>
+<div id="mfa-msg" class="msg" role="status"></div>
 </div>
 
 <div class="card">
@@ -157,16 +204,16 @@ header{margin-bottom:26px}
 <option value="outro">Outro</option>
 </select></div>
 <div><label for="eq-modelo">Marca / modelo</label>
-<input id="eq-modelo" type="text" placeholder="Ex.: Samsung Book NP550XDA" required></div>
+<input id="eq-modelo" type="text" placeholder="Ex.: Samsung Book NP550XDA" required maxlength="160"></div>
 <div><label for="eq-processador">Processador</label>
-<input id="eq-processador" type="text" placeholder="Ex.: Intel Core i3 11ª geração"></div>
+<input id="eq-processador" type="text" placeholder="Ex.: Intel Core i3 11ª geração" maxlength="160"></div>
 <div><label for="eq-ram">Memória RAM</label>
-<input id="eq-ram" type="text" placeholder="Ex.: 8GB"></div>
+<input id="eq-ram" type="text" placeholder="Ex.: 8GB" maxlength="160"></div>
 <div><label for="eq-armazenamento">Armazenamento</label>
-<input id="eq-armazenamento" type="text" placeholder="Ex.: SSD 500GB"></div>
+<input id="eq-armazenamento" type="text" placeholder="Ex.: SSD 500GB" maxlength="160"></div>
 </div>
 <label for="eq-problema">Qual o problema?</label>
-<textarea id="eq-problema" placeholder="Descreva o defeito ou o serviço que você precisa" required></textarea>
+<textarea maxlength="2000" id="eq-problema" placeholder="Descreva o defeito ou o serviço que você precisa" required></textarea>
 <button class="btn" type="submit">Salvar equipamento</button>
 </form>
 <div id="equip-msg" class="msg" role="status"></div>
@@ -210,6 +257,8 @@ function trocarAba(login) {
 $("form-cadastro").addEventListener("submit", async e => {
   e.preventDefault();
   const btn = e.target.querySelector("button"); btn.disabled = true;
+  if (!$("cad-lgpd").checked) { mostrarMsg($("auth-msg"), "Para criar a conta, confirme o consentimento de uso dos dados (LGPD).", false); btn.disabled=false; return; }
+  if ($("cad-senha").value.length < 8) { mostrarMsg($("auth-msg"), "A senha precisa ter pelo menos 8 caracteres.", false); btn.disabled=false; return; }
   const nome = $("cad-nome").value.trim(), whatsapp = $("cad-whatsapp").value.trim();
   const { data, error } = await sb.auth.signUp({
     email: $("cad-email").value.trim(),
@@ -251,7 +300,7 @@ $("form-login").addEventListener("submit", async e => {
 let modoRecuperacao = new URLSearchParams(location.hash.replace(/^#/, "")).get("type") === "recovery";
 
 function validarNovaSenha(senha, confirma, msgEl) {
-  if (!senha || senha.length < 6) { mostrarMsg(msgEl, "A nova senha precisa ter pelo menos 6 caracteres.", false); return false; }
+  if (!senha || senha.length < 8) { mostrarMsg(msgEl, "A nova senha precisa ter pelo menos 8 caracteres.", false); return false; }
   if (senha !== confirma) { mostrarMsg(msgEl, "As senhas não conferem. Digite a mesma senha nos dois campos.", false); return false; }
   return true;
 }
@@ -278,7 +327,8 @@ $("form-nova-senha").addEventListener("submit", async e => {
   e.target.reset();
   modoRecuperacao = false;
   history.replaceState(null, "", location.pathname + location.search);
-  const { data } = await sb.auth.getSession();
+  const { data } = await 
+sb.auth.getSession();
   atualizarTela(data.session);
   mostrarMsg($("troca-msg"), "Senha alterada com sucesso! Você já está dentro da sua conta.", true);
 });
@@ -333,6 +383,7 @@ $("form-equip").addEventListener("submit", async e => {
     mostrarMsg($("equip-msg"), "Equipamento cadastrado! Traga ele até a loja ou chame no WhatsApp (48) 99189-0567.", true);
     e.target.reset();
     carregarEquipamentos();
+    carregarMfa();
   }
   btn.disabled = false;
 });
@@ -355,6 +406,11 @@ async function carregarEquipamentos() {
 async function atualizarTela(session) {
   const logado = !!session;
   $("recuperacao").classList.toggle("hidden", !modoRecuperacao);
+  if (logado && !modoRecuperacao && await mfaPendente()) {
+    $("auth").classList.add("hidden"); $("painel").classList.add("hidden");
+    $("mfa-login").classList.remove("hidden"); $("mfa-login-codigo").focus(); return;
+  }
+  $("mfa-login").classList.add("hidden");
   $("auth").classList.toggle("hidden", logado || modoRecuperacao);
   $("painel").classList.toggle("hidden", !logado || modoRecuperacao);
   if (modoRecuperacao) return;
@@ -369,9 +425,104 @@ async function atualizarTela(session) {
   }
 }
 
+// MFA (verificação em duas etapas)
+let mfaFactorPendente = null;
+let mfaEnrollId = null;
+
+async function fatorVerificado() {
+  const { data, error } = await sb.auth.mfa.listFactors();
+  if (error) return null;
+  return (data.totp || []).find(f => f.status === "verified") || null;
+}
+
+async function mfaPendente() {
+  const { data, error } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (error || !data || data.currentLevel === "aal2" || data.nextLevel !== "aal2") return false;
+  const fator = await fatorVerificado();
+  if (!fator) return false;
+  mfaFactorPendente = fator.id;
+  return true;
+}
+
+$("form-mfa-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const codigo = $("mfa-login-codigo").value.trim();
+  if (!/^\d{6}$/.test(codigo)) { mostrarMsg($("mfa-login-msg"), "Digite o código de 6 dígitos do app autenticador.", false); return; }
+  const btn = e.target.querySelector("button"); btn.disabled = true;
+  const { error } = await sb.auth.mfa.challengeAndVerify({ factorId: mfaFactorPendente, code: codigo });
+  btn.disabled = false;
+  if (error) { mostrarMsg($("mfa-login-msg"), "Código incorreto ou expirado. Confira o app e tente de novo.", false); return; }
+  e.target.reset();
+  mfaFactorPendente = null;
+  const { data } = await sb.auth.getSession();
+  atualizarTela(data.session);
+});
+$("btn-mfa-sair").onclick = async () => { mfaFactorPendente = null; await sb.auth.signOut(); };
+
+async function carregarMfa() {
+  const box = $("mfa-status");
+  const { data, error } = await sb.auth.mfa.listFactors();
+  if (error) { box.innerHTML = "<p class='sub'>Não foi possível verificar o MFA: " + esc(error.message) + "</p>"; return; }
+  const fatores = data.totp || [];
+  const verificado = fatores.find(f => f.status === "verified");
+  $("btn-mfa-ativar").classList.toggle("hidden", !!verificado);
+  if (!verificado) {
+    box.innerHTML = "<p class='sub'>Verificação em duas etapas <b>desativada</b>. Ative para proteger sua conta mesmo se a senha vazar.</p>";
+    return;
+  }
+  box.innerHTML = "<p class='sub'>Verificação em duas etapas <b>ativada</b> (" + esc(verificado.friendly_name || "app autenticador") + ").</p>" +
+    "<button id='btn-mfa-desativar' class='btn ghost' type='button'>Desativar verificação em duas etapas</button>";
+  $("btn-mfa-desativar").onclick = async () => {
+    if (!confirm("Desativar a verificação em duas etapas? Sua conta fica só com a senha.")) return;
+    const { error } = await sb.auth.mfa.unenroll({ factorId: verificado.id });
+    if (error) { mostrarMsg($("mfa-msg"), "Não foi possível desativar: " + error.message, false); return; }
+    mostrarMsg($("mfa-msg"), "Verificação em duas etapas desativada.", true);
+    carregarMfa();
+  };
+}
+
+$("btn-mfa-ativar").onclick = async () => {
+  const btn = $("btn-mfa-ativar"); btn.disabled = true;
+  // Limpa cadastros MFA não concluídos antes de gerar um novo
+  const { data: lista } = await sb.auth.mfa.listFactors();
+  for (const f of (lista?.totp || [])) {
+    if (f.status !== "verified") await sb.auth.mfa.unenroll({ factorId: f.id });
+  }
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Aguiar Informática" });
+  btn.disabled = false;
+  if (error) { mostrarMsg($("mfa-msg"), "Não foi possível iniciar a ativação: " + error.message, false); return; }
+  mfaEnrollId = data.id;
+  $("mfa-qr").src = data.totp.qr_code;
+  $("mfa-segredo").textContent = data.totp.secret;
+  $("mfa-enroll").classList.remove("hidden");
+  $("mfa-enroll-codigo").focus();
+};
+
+$("btn-mfa-cancelar").onclick = async () => {
+  if (mfaEnrollId) await sb.auth.mfa.unenroll({ factorId: mfaEnrollId });
+  mfaEnrollId = null;
+  $("mfa-enroll").classList.add("hidden");
+  carregarMfa();
+};
+
+$("form-mfa-enroll").addEventListener("submit", async e => {
+  e.preventDefault();
+  const codigo = $("mfa-enroll-codigo").value.trim();
+  if (!/^\d{6}$/.test(codigo)) { mostrarMsg($("mfa-msg"), "Digite o código de 6 dígitos do app autenticador.", false); return; }
+  const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true;
+  const { error } = await sb.auth.mfa.challengeAndVerify({ factorId: mfaEnrollId, code: codigo });
+  btn.disabled = false;
+  if (error) { mostrarMsg($("mfa-msg"), "Código incorreto ou expirado. Confira o app e tente de novo.", false); return; }
+  mfaEnrollId = null;
+  e.target.reset();
+  $("mfa-enroll").classList.add("hidden");
+  mostrarMsg($("mfa-msg"), "Verificação em duas etapas ativada! No próximo login o código será pedido.", true);
+  carregarMfa();
+});
+
 sb.auth.getSession().then(({ data }) => atualizarTela(data.session));
 sb.auth.onAuthStateChange((evento, session) => { if (evento === "PASSWORD_RECOVERY") modoRecuperacao = true; atualizarTela(session); });
 </script>
-<a class="float" target="_blank" rel="noopener" href="https://wa.me/5548991890567" aria-label="Conversar no WhatsApp">WhatsApp</a>
+<a class="float" target="_blank" rel="noopener noreferrer" href="https://wa.me/5548991890567" aria-label="Conversar no WhatsApp">WhatsApp</a>
 </body>
 </html>
