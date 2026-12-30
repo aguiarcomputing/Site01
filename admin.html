@@ -123,7 +123,7 @@ textarea{resize:vertical;min-height:96px}
 <!-- Sem acesso -->
 <section id="sem-acesso" class="card hidden">
 <h2>Sem acesso</h2>
-<p class="sub" style="margin:0">Esta conta não tem permissão de administrador. Entre com o e-mail do dono da loja.</p>
+<p class="sub" style="margin:0">Esta conta é de usuário e não tem permissão de administrador. Peça a um administrador para liberar seu acesso na seção Usuários do painel.</p>
 <button id="btn-sair-sem-acesso" class="btn ghost" type="button">Sair</button>
 </section>
 
@@ -203,6 +203,13 @@ textarea{resize:vertical;min-height:96px}
 </div>
 
 <div class="card">
+<h2>Usuários</h2>
+<p class="sub">Quem tem conta no site. Administrador acessa este painel; usuário vê só os próprios equipamentos.</p>
+<div id="lista-usuarios"><p class="sub">Carregando…</p></div>
+<div id="usuarios-msg" class="msg" role="status"></div>
+</div>
+
+<div class="card">
 <div class="resumo" id="resumo"></div>
 <div id="lista"><p class="sub">Carregando…</p></div>
 <div id="painel-msg" class="msg" role="status"></div>
@@ -216,11 +223,11 @@ textarea{resize:vertical;min-height:96px}
 <script>
 const SUPABASE_URL = "https://gvogxwhejchuhdofymws.supabase.co";
 const SUPABASE_KEY = "sb_publishable_S_0_qfOCOj7F6G17BtlsTg_QOE5HRHq";
-const ADMIN_EMAIL = "leandro.aguiar@outlook.com";
 const STATUS = ["recebido", "em análise", "pronto", "entregue"];
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 let equipamentos = []; // com perfil já juntado
+let meuId = null; // id do administrador logado
 
 function mostrarMsg(el, texto, ok) {
   el.textContent = texto;
@@ -508,18 +515,76 @@ $("form-manual").addEventListener("submit", async e => {
   carregar();
 });
 
-function atualizarTela(session) {
-  const email = session?.user?.email?.toLowerCase() || "";
+async function carregarUsuarios() {
+  const lista = $("lista-usuarios");
+  const { data, error } = await sb.from("profiles")
+    .select("id,nome,whatsapp,papel").order("nome", { ascending: true });
+  if (error) {
+    lista.innerHTML = "<p class='sub'>Erro ao carregar usuários: " + esc(error.message) + "</p>";
+    return;
+  }
+  if (!data.length) {
+    lista.innerHTML = "<p class='sub'>Nenhum usuário cadastrado ainda.</p>";
+    return;
+  }
+  lista.innerHTML = data.map(u => {
+    const admin = u.papel === "administrador";
+    const eu = u.id === meuId;
+    return `
+    <article class="equip">
+      <div class="topo"><h3>${esc(u.nome || "Sem nome")}</h3><span class="${admin ? "status pronto" : "status entregue"}">${admin ? "Administrador" : "Usuário"}</span></div>
+      <p>${u.whatsapp ? esc(u.whatsapp) : "Sem WhatsApp cadastrado"}${eu ? " · você" : ""}</p>
+      <div class="acoes">
+        ${eu
+          ? "<button type='button' disabled>Você não pode alterar o próprio papel</button>"
+          : "<button type='button' class='editar' data-papel='" + esc(u.id) + "' data-novo='" + (admin ? "usuario" : "administrador") + "' data-nome='" + esc(u.nome || "este usuário") + "'>" + (admin ? "Tornar usuário" : "Tornar administrador") + "</button>"}
+      </div>
+    </article>`;
+  }).join("");
+  lista.querySelectorAll("button[data-papel]").forEach(btn => {
+    btn.onclick = () => alternarPapel(btn);
+  });
+}
+
+async function alternarPapel(btn) {
+  const id = btn.dataset.papel, novoPapel = btn.dataset.novo, nome = btn.dataset.nome;
+  if (id === meuId) return;
+  const acao = novoPapel === "administrador"
+    ? "tornar " + nome + " ADMINISTRADOR? Ele passa a acessar este painel e ver todos os clientes e equipamentos."
+    : "tornar " + nome + " usuário comum? Ele perde o acesso a este painel.";
+  if (!confirm("Confirma " + acao)) return;
+  btn.disabled = true;
+  const { error } = await sb.from("profiles").update({ papel: novoPapel }).eq("id", id);
+  if (error) {
+    mostrarMsg($("usuarios-msg"), "Não foi possível alterar o papel: " + error.message, false);
+    btn.disabled = false;
+    return;
+  }
+  mostrarMsg($("usuarios-msg"), nome + " agora é " + (novoPapel === "administrador" ? "administrador" : "usuário") + ".", true);
+  carregarUsuarios();
+}
+
+async function atualizarTela(session) {
   const logado = !!session;
-  const admin = logado && email === ADMIN_EMAIL;
+  meuId = session?.user?.id || null;
   $("recuperacao").classList.toggle("hidden", !modoRecuperacao);
   $("auth").classList.toggle("hidden", logado || modoRecuperacao);
-  $("sem-acesso").classList.toggle("hidden", !logado || admin || modoRecuperacao);
-  $("painel").classList.toggle("hidden", !admin || modoRecuperacao);
-  if (modoRecuperacao) return;
+  if (modoRecuperacao || !logado) {
+    $("sem-acesso").classList.add("hidden");
+    $("painel").classList.add("hidden");
+    return;
+  }
+  // Acesso pelo papel gravado no perfil, não pelo e-mail
+  const { data: perfil } = await sb.from("profiles")
+    .select("papel").eq("id", session.user.id).maybeSingle();
+  if (meuId !== session.user.id) return; // sessão trocou durante a consulta
+  const admin = perfil?.papel === "administrador";
+  $("sem-acesso").classList.toggle("hidden", admin);
+  $("painel").classList.toggle("hidden", !admin);
   if (admin) {
-    $("meu-email").textContent = session.user.email;
+    $("meu-email").textContent = session.user.email + " · administrador";
     carregar();
+    carregarUsuarios();
   }
 }
 
