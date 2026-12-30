@@ -60,13 +60,42 @@ details p{color:var(--mut);margin-top:10px}
 .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut)}
 .float{position:fixed;right:18px;bottom:18px;background:var(--acc2);color:#04240f;font-weight:800;padding:14px 20px;border-radius:999px;box-shadow:0 10px 30px #0008;z-index:20}
-@media(max-width:720px){.product{grid-template-columns:1fr}nav ul{gap:12px}.hero{padding:48px 0 40px}}
+img,video{max-width:100%}
+body{overflow-x:hidden;padding-bottom:84px}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;min-width:44px;min-height:44px;font-size:1.3rem;cursor:pointer}
+@media(max-width:720px){
+.wrap{padding:0 16px}
+.nav{flex-wrap:nowrap;padding:10px 0;gap:8px}
+.logo{font-size:clamp(.95rem,4.6vw,1.15rem);white-space:nowrap;overflow:visible;flex:0 1 auto}
+.menu-btn{display:grid;place-items:center;margin-left:auto}
+header .btn{padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+nav.open{display:block}
+nav ul{flex-direction:column;gap:0}
+nav a{display:flex;align-items:center;min-height:48px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
+header{position:sticky}
+header .wrap{position:relative}
+.hero{padding:36px 0 32px}
+.hero h1{font-size:clamp(1.75rem,8vw,2.3rem)}
+.hero p{font-size:1rem;margin:14px 0 20px}
+.hero .btn{display:flex;justify-content:center;width:100%;min-height:52px;align-items:center;margin-bottom:10px;text-align:center}
+.badges{margin-top:16px}.badge{font-size:.85rem;padding:7px 11px}
+section{padding:40px 0}
+.grid,.contact{grid-template-columns:1fr}
+.card,.step{padding:20px}
+.card .btn,.product .btn{display:flex;justify-content:center;align-items:center;min-height:50px;width:100%;text-align:center}
+.product{grid-template-columns:1fr;padding:22px}
+details{padding:6px 16px}summary{min-height:48px;display:flex;align-items:center}
+.float{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:13px 18px;min-height:50px;display:inline-flex;align-items:center}
+footer{padding-bottom:24px}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#inicio">Aguiar<span>Informática</span></a>
-<nav aria-label="Principal"><ul>
+<button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">☰</button>
+<nav id="menuPrincipal" aria-label="Principal"><ul>
 <li><a href="#servicos">Serviços</a></li><li><a href="#como-funciona">Como funciona</a></li>
 <li><a href="#usado">Notebook usado</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#contato">Contato</a></li><li><a href="cliente.html">Área do cliente</a></li>
 </ul></nav>
@@ -155,5 +184,10 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut)}
 </div></footer>
 <a class="float" target="_blank" rel="noopener" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." aria-label="Conversar no WhatsApp">WhatsApp</a>
 <script>document.getElementById('ano').textContent=new Date().getFullYear();</script>
+<script>
+var b=document.getElementById('menuBtn'),n=document.getElementById('menuPrincipal');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='☰';}});
+</script>
 </body>
 </html>
