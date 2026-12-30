@@ -132,7 +132,7 @@ header{margin-bottom:26px}
 <div class="card">
 <div class="topo">
 <div><h2 style="margin:0" id="ola">Olá!</h2><p class="sub" style="margin:4px 0 0" id="meu-email"></p></div>
-<div class="acoes-topo"><button id="btn-trocar-senha" class="btn ghost" type="button" style="margin:0">Trocar senha</button>
+<div class="acoes-topo"><a id="link-admin" class="btn blue hidden" href="admin.html" style="margin:0">Painel admin</a><button id="btn-trocar-senha" class="btn ghost" type="button" style="margin:0">Trocar senha</button>
 <button id="btn-sair" class="btn ghost" type="button" style="margin:0">Sair</button></div>
 </div>
 
@@ -361,7 +361,8 @@ async function atualizarTela(session) {
   if (logado) {
     const user = session.user;
     $("meu-email").textContent = user.email;
-    const { data: perfil } = await sb.from("profiles").select("nome").eq("id", user.id).single();
+    const { data: perfil } = await sb.from("profiles").select("nome,papel").eq("id", user.id).maybeSingle();
+    $("link-admin").classList.toggle("hidden", perfil?.papel !== "administrador");
     const nome = perfil?.nome || user.user_metadata?.nome;
     $("ola").textContent = nome ? "Olá, " + nome.split(" ")[0] + "!" : "Olá!";
     carregarEquipamentos();
