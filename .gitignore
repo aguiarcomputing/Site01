@@ -1,0 +1,7 @@
+*.kdbx
+*.accdb
+bookmarks*
+favoritos*
+*.deb
+bin/
+obj/
