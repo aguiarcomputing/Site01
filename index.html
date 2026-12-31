@@ -30,7 +30,8 @@ h2{text-transform:uppercase;font-weight:900;font-size:clamp(1.9rem,4.5vw,2.9rem)
 .sub{color:var(--mut);max-width:70ch;margin-bottom:34px;font-size:1.05rem}
 header{position:sticky;top:0;background:rgba(5,11,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.logo{font-weight:900;text-transform:uppercase;font-size:1.35rem;color:var(--txt);white-space:nowrap}
+.logo{font-weight:900;text-transform:uppercase;font-size:1.35rem;color:var(--txt);white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
 .logo span{color:var(--acc)}
 nav ul{display:flex;gap:22px;list-style:none}
 nav a{color:var(--mut);font-weight:600;font-size:.95rem}
@@ -49,6 +50,9 @@ header .btn{min-height:46px;padding:10px 20px}
 .hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;text-transform:uppercase;font-weight:900;max-width:14ch}
 .hero h1 .azul{color:var(--acc);text-shadow:0 0 34px rgba(8,120,255,.55)}
 .hero p{color:var(--mut);max-width:60ch;margin:24px 0 32px;font-size:1.15rem}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero-img{width:100%;height:auto;border-radius:22px;border:1px solid rgba(8,120,255,.45);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(8,120,255,.22);display:block}
+.estrelas{color:#FFC107;font-size:2.1rem;letter-spacing:.18em;line-height:1;margin-top:18px;text-shadow:0 4px 18px rgba(255,193,7,.35)}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
 .badge{border:1px solid var(--line);background:var(--card);padding:8px 15px;border-radius:999px;color:var(--mut);font-size:.9rem}
@@ -123,6 +127,9 @@ header .btn{display:none}
 .logo{font-size:clamp(.95rem,4.6vw,1.2rem)}
 .hero{min-height:auto;padding:52px 0 58px}
 .hero h1{font-size:clamp(2.3rem,11vw,3.2rem)}
+.hero-grid{grid-template-columns:1fr;gap:30px}
+.estrelas{font-size:1.7rem}
+.logo img{width:40px;height:40px}
 .hero p{font-size:1.02rem}
 .ctas .btn{width:100%;min-height:56px}
 section{padding:56px 0}
@@ -140,7 +147,7 @@ section{padding:56px 0}
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="#inicio">Aguiar<span>Informática</span></a>
+<a class="logo" href="#inicio"><img src="/img/logo-aguiar.jpg" alt="Logo da Aguiar Informática" width="46" height="46">Aguiar<span>Informática</span></a>
 <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPrincipal">☰</button>
 <nav id="menuPrincipal" aria-label="Principal"><ul>
 <li><a href="#servicos">Serviços</a></li><li><a href="#como-funciona">Como funciona</a></li>
@@ -150,15 +157,19 @@ section{padding:56px 0}
 </div></header>
 
 <main id="inicio">
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap hero-grid">
+<div>
 <span class="pill"><i></i> Aberto todos os dias · Areias, São José/SC</span>
-<h1>Seu notebook ou PC <span class="azul">funcionando de novo</span></h1>
-<p>Assistência técnica especializada em São José/SC: formatação, troca de tela, upgrade de SSD e memória, limpeza interna e montagem de PC gamer. Orçamento pelo WhatsApp, sem compromisso.</p>
+<h1>Avaliação <span class="azul">5 estrelas</span> no Google em São José!</h1>
+<div class="estrelas" role="img" aria-label="Avaliação de 5 de 5 estrelas no Google">★★★★★</div>
+<p>Especializada em notebooks e desktops, a <strong>Aguiar Informática</strong> cuida do seu equipamento com diagnóstico claro, orçamento sem compromisso e garantia nos serviços.</p>
+<div class="badges" style="margin:0 0 30px"><span class="badge">✅ Aberto todos os dias</span><span class="badge">🛡️ Garantia nos serviços</span><span class="badge">📍 Atendimento em São José/SC</span><span class="badge">⭐ Avaliação 5 no Google</span></div>
 <div class="ctas">
-<a class="btn wa" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Meu%20notebook%2FPC%20precisa%20de%20assist%C3%AAncia.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener noreferrer">Pedir orçamento no WhatsApp</a>
-<a class="btn ghost" href="#servicos">Ver serviços e preços</a>
+<a class="btn wa" href="https://wa.me/5548991890567?text=Ol%C3%A1!%20Meu%20notebook%2FPC%20precisa%20de%20assist%C3%AAncia.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener noreferrer">Fale conosco no WhatsApp</a>
+<a class="btn ghost" href="tel:+5548991890567">Tel: (48) 99189-0567</a>
 </div>
-<div class="badges"><span class="badge">Seg–Sex 8h–18h</span><span class="badge">Sáb/Dom 12h–18h</span><span class="badge">R. Lourival Luiz Gomes, 116 - Areias</span></div>
+</div>
+<div><img class="hero-img" src="/img/mascote-notebook.jpg" alt="Mascote da Aguiar Informática ao lado de um notebook, segurando uma placa de vídeo" width="1024" height="740" fetchpriority="high"></div>
 </div></div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
