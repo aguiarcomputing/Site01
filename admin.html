@@ -258,7 +258,7 @@ textarea{resize:vertical;min-height:96px}
 <div><label for="orc-validade">Validade do orçamento (dias)</label><input id="orc-validade" type="number" min="1" max="365" step="1" inputmode="numeric" value="10"></div>
 <div><label for="orc-garantia-dias">Garantia da mão de obra (dias)</label><input id="orc-garantia-dias" type="number" min="0" max="3650" step="1" inputmode="numeric" value="90"></div>
 </div>
-<p class="orc-aviso">Padrão da Aguiar Informática: orçamento válido por 10 dias, garantia da mão de obra de 90 dias contados da entrega, sinal de 50% do valor da peça para encomenda (calculado automaticamente ao preencher Peças) e sem taxa de diagnóstico. Você pode ajustar em um orçamento específico antes de enviar.</p>
+<p class="orc-aviso">Padrão da Aguiar Informática: orçamento válido por 10 dias, garantia da mão de obra de 90 dias contados da entrega, sinal de 50% do valor da peça para encomenda (calculado automaticamente ao preencher Peças), sem taxa de diagnóstico e retirada em até 30 dias após o aviso de pronto. Você pode ajustar em um orçamento específico antes de enviar.</p>
 <label for="orc-incluido">O que está INCLUÍDO</label>
 <textarea id="orc-incluido" maxlength="3000"></textarea>
 <label for="orc-nao-incluido">O que NÃO está incluído</label>
@@ -1072,7 +1072,7 @@ const ORC_CHAVE = "aguiar_orcamentos_v1";
 const ORC_SEQ = "aguiar_orc_seq_v1";
 const ORC_GARANTIA_PADRAO = "A garantia cobre o retorno do mesmo defeito reparado, desde que causado pelo serviço executado, dentro do prazo informado neste orçamento/recibo. A peça instalada segue a garantia informada neste orçamento/recibo. Peça trazida pelo cliente não tem garantia da Aguiar Informática — nesse caso, a garantia cobre apenas a instalação. Para acionar, traga o equipamento com este orçamento/recibo: será feita nova análise e, confirmando que é o mesmo defeito coberto, o reparo é refeito sem custo de mão de obra. Nada neste texto reduz a garantia legal do consumidor.";
 const ORC_EXCLUSOES_PADRAO = "- Queda, impacto, tela/carcaça quebrada ou outro dano físico posterior à entrega.\n- Líquido derramado, umidade, oxidação ou sujeira excessiva posterior.\n- Surto elétrico, raio, fonte/carregador inadequado ou defeito na rede elétrica.\n- Mau uso, abertura do equipamento ou reparo feito por terceiros após a entrega.\n- Vírus, programas, atualizações ou configurações instalados pelo cliente depois do serviço.\n- Defeito diferente do que foi reparado, ou peça que já estava desgastada/defeituosa na entrada e foi registrada neste orçamento.\n- Bateria com desgaste natural de uso, salvo quando a bateria for a peça trocada e estiver dentro do prazo dela.\n- Perda de arquivos quando o cliente não autorizou backup ou quando o armazenamento já estava defeituoso na entrada (registrado neste orçamento).";
-const ORC_NAO_INCLUIDO_GERAL = "Defeitos diferentes do descrito acima serão orçados à parte, com sua aprovação antes de qualquer cobrança.";
+const ORC_NAO_INCLUIDO_GERAL = "Defeitos diferentes do descrito acima serão orçados à parte, com sua aprovação antes de qualquer cobrança.\nRetirada: o equipamento deve ser retirado em até 30 dias após o aviso de que está pronto. Se precisar de mais prazo, avise pelo WhatsApp para combinarmos.";
 const ORC_PRESETS = [
   { nome: "Limpeza + pasta térmica — R$ 130", servico: "Limpeza interna + troca de pasta térmica (notebook)", maoObra: 130,
     incluido: "- Abertura do equipamento\n- Limpeza de cooler, dissipador e ventoinhas\n- Troca da pasta térmica\n- Remontagem\n- Teste de temperatura e funcionamento",
