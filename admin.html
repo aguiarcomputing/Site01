@@ -95,6 +95,29 @@ textarea{resize:vertical;min-height:96px}
 .status.rascunho{background:rgba(154,167,184,.12);border-color:rgba(154,167,184,.4);color:var(--mut)}
 .status.esgotado{background:rgba(255,122,122,.14);border-color:rgba(255,122,122,.5);color:#ffb3b3}
 .codigo{letter-spacing:.35em;text-align:center;font-size:1.3rem!important;font-weight:800}
+
+/* Orçamentos */
+.orc-presets{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.orc-presets button{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid rgba(8,120,255,.5);background:rgba(8,120,255,.1);color:#9CC8FF;font-weight:700;cursor:pointer;font-size:.95rem;font-family:inherit;flex:1 1 calc(50% - 8px)}
+.orc-total{background:#071222;border:1px solid rgba(34,197,94,.5);border-radius:14px;padding:16px 18px;margin-top:18px;font-size:1.05rem}
+.orc-total b{font-size:1.7rem;color:#8BF0B0}
+.orc-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.orc-acoes .btn{flex:1 1 calc(50% - 10px);margin-top:12px;text-align:center}
+.orc-aviso{color:#FFD97A;font-size:.92rem;margin-top:8px}
+#orc-print{display:none}
+@media print{
+  header,main,footer{display:none!important}
+  body{background:#fff!important;color:#000!important;padding:0}
+  #orc-print{display:block!important;color:#000;background:#fff;font-size:12pt;line-height:1.45;padding:8mm}
+  #orc-print h1{font-size:20pt;text-transform:none;color:#000}
+  #orc-print h2{font-size:13pt;text-transform:uppercase;margin:16px 0 6px;color:#000}
+  #orc-print .cab{display:flex;align-items:center;gap:14px;border-bottom:2px solid #000;padding-bottom:12px}
+  #orc-print .cab img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+  #orc-print table{width:100%;border-collapse:collapse;margin:8px 0}
+  #orc-print td{border:1px solid #999;padding:6px 10px;vertical-align:top}
+  #orc-print .assin{display:flex;gap:40px;margin-top:56px}
+  #orc-print .assin div{flex:1;border-top:1px solid #000;padding-top:6px;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -189,6 +212,75 @@ textarea{resize:vertical;min-height:96px}
 <option value="entregue">Entregue</option>
 </select></div>
 </div>
+</div>
+
+
+<div class="card" id="card-orcamentos">
+<h2>Orçamentos</h2>
+<p class="sub">Orçamento detalhado para enviar ao cliente: serviço, o que está incluso, o que não está, valores e garantia. Salvo só neste navegador (neste aparelho) — não aparece no site nem para clientes.</p>
+<label>Serviço rápido (preenche valor, incluso e não incluso)</label>
+<div class="orc-presets" id="orc-presets"></div>
+<form id="orc-form">
+<div class="grade">
+<div><label for="orc-numero">Nº do orçamento</label><input id="orc-numero" maxlength="30" autocomplete="off"></div>
+<div><label for="orc-data">Data</label><input id="orc-data" type="date"></div>
+<div><label for="orc-cliente">Cliente</label><input id="orc-cliente" maxlength="120" autocomplete="off" placeholder="Nome do cliente"></div>
+<div><label for="orc-whatsapp">WhatsApp do cliente (com DDD)</label><input id="orc-whatsapp" inputmode="tel" maxlength="20" autocomplete="off" placeholder="Ex.: 48999998888"></div>
+<div><label for="orc-equipamento">Equipamento / modelo</label><input id="orc-equipamento" maxlength="160" placeholder="Ex.: Notebook Samsung Book NP550XDA"></div>
+<div><label for="orc-serial">Nº de série / etiqueta</label><input id="orc-serial" maxlength="80" autocomplete="off"></div>
+</div>
+<label for="orc-defeito">Defeito relatado pelo cliente</label>
+<textarea id="orc-defeito" maxlength="2000" placeholder="Com as palavras do cliente"></textarea>
+<label for="orc-entrada">Estado de entrada / avarias já existentes</label>
+<textarea id="orc-entrada" maxlength="2000" placeholder="Riscos, trincas, parafusos faltando, sinais de líquido, o que já não funcionava…"></textarea>
+<div class="grade">
+<div><label for="orc-acessorios">Acessórios entregues</label><input id="orc-acessorios" maxlength="200" placeholder="Ex.: carregador e cabo"></div>
+<div><label for="orc-prazo">Prazo estimado</label><input id="orc-prazo" maxlength="120" placeholder="Ex.: 2 dias úteis após aprovação"></div>
+</div>
+<label for="orc-diagnostico">Diagnóstico (o que foi testado e encontrado)</label>
+<textarea id="orc-diagnostico" maxlength="3000"></textarea>
+<label for="orc-servico">Serviço que será feito</label>
+<textarea id="orc-servico" maxlength="3000" placeholder="Detalhe o serviço item a item"></textarea>
+<div class="grade">
+<div><label for="orc-tipo-peca">Tipo de peça</label><select id="orc-tipo-peca">
+<option value="">Sem peça / a definir</option>
+<option value="original">Original</option>
+<option value="paralela">Paralela / compatível</option>
+<option value="usada">Usada</option>
+<option value="trazida pelo cliente">Trazida pelo cliente</option>
+</select></div>
+<div><label for="orc-peca-desc">Peça (descrição / modelo)</label><input id="orc-peca-desc" maxlength="200" placeholder="Ex.: SSD 500GB"></div>
+<div><label for="orc-mao-obra">Mão de obra (R$)</label><input id="orc-mao-obra" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+<div><label for="orc-pecas">Peças (R$)</label><input id="orc-pecas" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+<div><label for="orc-pix">Valor no Pix/dinheiro (R$, opcional)</label><input id="orc-pix" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Vazio = total"></div>
+<div><label for="orc-parcelas">Cartão: nº de parcelas</label><input id="orc-parcelas" type="number" min="1" max="24" step="1" inputmode="numeric" placeholder="Ex.: 3"></div>
+<div><label for="orc-sinal">Sinal para encomenda de peça (R$)</label><input id="orc-sinal" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+<div><label for="orc-validade">Validade do orçamento (dias)</label><input id="orc-validade" type="number" min="1" max="365" step="1" inputmode="numeric" value="10"></div>
+<div><label for="orc-garantia-dias">Garantia da mão de obra (dias)</label><input id="orc-garantia-dias" type="number" min="0" max="3650" step="1" inputmode="numeric" placeholder="Confirmar (sugestão: 90)"></div>
+</div>
+<p class="orc-aviso">O prazo de garantia acima só entra na mensagem/documento se você preencher. Confira antes de enviar ao cliente.</p>
+<label for="orc-incluido">O que está INCLUÍDO</label>
+<textarea id="orc-incluido" maxlength="3000"></textarea>
+<label for="orc-nao-incluido">O que NÃO está incluído</label>
+<textarea id="orc-nao-incluido" maxlength="3000"></textarea>
+<label for="orc-garantia">Garantia (texto)</label>
+<textarea id="orc-garantia" maxlength="3000"></textarea>
+<label for="orc-exclusoes">O que a garantia não cobre</label>
+<textarea id="orc-exclusoes" maxlength="3000"></textarea>
+<div class="orc-total" id="orc-total" aria-live="polite"></div>
+<label for="orc-mensagem">Mensagem pronta (WhatsApp)</label>
+<textarea id="orc-mensagem" readonly maxlength="8000" style="min-height:220px"></textarea>
+<div class="orc-acoes">
+<a class="btn hidden" id="orc-wa" target="_blank" rel="noopener noreferrer" href="#">Enviar no WhatsApp do cliente</a>
+<button class="btn blue" type="button" id="orc-copiar">Copiar mensagem</button>
+<button class="btn blue" type="button" id="orc-imprimir">Imprimir / salvar PDF</button>
+<button class="btn" type="button" id="orc-salvar">Salvar orçamento</button>
+<button class="btn ghost" type="button" id="orc-novo">Novo orçamento</button>
+</div>
+</form>
+<div id="orc-msg" class="msg" role="status"></div>
+<h3 style="margin:24px 0 10px">Orçamentos salvos neste aparelho</h3>
+<div id="orc-lista"><p class="sub">Nenhum orçamento salvo ainda.</p></div>
 </div>
 
 <div class="card" id="card-seguranca">
@@ -972,5 +1064,259 @@ $("form-mfa-enroll").addEventListener("submit", async e => {
 sb.auth.getSession().then(({ data }) => atualizarTela(data.session));
 sb.auth.onAuthStateChange((evento, session) => { if (evento === "PASSWORD_RECOVERY") modoRecuperacao = true; atualizarTela(session); });
 </script>
+<div id="orc-print" aria-hidden="true"></div>
+
+<script>
+// Orçamentos detalhados (somente admin; dados salvos no localStorage deste navegador)
+const ORC_CHAVE = "aguiar_orcamentos_v1";
+const ORC_SEQ = "aguiar_orc_seq_v1";
+const ORC_GARANTIA_PADRAO = "A garantia cobre o retorno do mesmo defeito reparado, desde que causado pelo serviço executado, dentro do prazo informado neste orçamento/recibo. A peça instalada segue a garantia informada neste orçamento/recibo. Peça trazida pelo cliente não tem garantia da Aguiar Informática — nesse caso, a garantia cobre apenas a instalação. Para acionar, traga o equipamento com este orçamento/recibo: será feita nova análise e, confirmando que é o mesmo defeito coberto, o reparo é refeito sem custo de mão de obra. Nada neste texto reduz a garantia legal do consumidor.";
+const ORC_EXCLUSOES_PADRAO = "- Queda, impacto, tela/carcaça quebrada ou outro dano físico posterior à entrega.\n- Líquido derramado, umidade, oxidação ou sujeira excessiva posterior.\n- Surto elétrico, raio, fonte/carregador inadequado ou defeito na rede elétrica.\n- Mau uso, abertura do equipamento ou reparo feito por terceiros após a entrega.\n- Vírus, programas, atualizações ou configurações instalados pelo cliente depois do serviço.\n- Defeito diferente do que foi reparado, ou peça que já estava desgastada/defeituosa na entrada e foi registrada neste orçamento.\n- Bateria com desgaste natural de uso, salvo quando a bateria for a peça trocada e estiver dentro do prazo dela.\n- Perda de arquivos quando o cliente não autorizou backup ou quando o armazenamento já estava defeituoso na entrada (registrado neste orçamento).";
+const ORC_NAO_INCLUIDO_GERAL = "Defeitos diferentes do descrito acima serão orçados à parte, com sua aprovação antes de qualquer cobrança.";
+const ORC_PRESETS = [
+  { nome: "Limpeza + pasta térmica — R$ 130", servico: "Limpeza interna + troca de pasta térmica (notebook)", maoObra: 130,
+    incluido: "- Abertura do equipamento\n- Limpeza de cooler, dissipador e ventoinhas\n- Troca da pasta térmica\n- Remontagem\n- Teste de temperatura e funcionamento",
+    naoIncluido: "- Troca de cooler\n- Reparo de placa\n- Formatação e backup\n- Peças" },
+  { nome: "Formatação + Windows — R$ 150", servico: "Formatação + Windows e programas básicos (notebook)", maoObra: 150,
+    incluido: "- Instalação do sistema\n- Drivers\n- Programas básicos combinados\n- Teste de funcionamento",
+    naoIncluido: "- Backup (salvo se contratado e registrado neste orçamento)\n- Programas pagos/licenças do cliente\n- Recuperação de arquivos\n- Reparo de hardware" },
+  { nome: "HD → SSD + clonagem — R$ 225", servico: "Troca de HD por SSD + clonagem do sistema (notebook)", maoObra: 225,
+    incluido: "- Instalação do SSD\n- Clonagem do sistema, quando o disco de origem permite\n- Testes de inicialização",
+    naoIncluido: "- O SSD (salvo se constar no valor de peças deste orçamento)\n- Recuperação de dados de disco defeituoso\n- Formatação completa" },
+  { nome: "Troca de tela (mão de obra) — R$ 185", servico: "Troca de tela de notebook (mão de obra, sem a peça)", maoObra: 185,
+    incluido: "- Remoção da tela defeituosa\n- Instalação da tela nova\n- Teste de imagem e brilho (e toque/webcam, se forem do mesmo conjunto)",
+    naoIncluido: "- A tela (valor à parte, no campo de peças deste orçamento)\n- Carcaça, dobradiças e cabo flat, salvo se constarem neste orçamento" },
+  { nome: "Memória RAM — R$ 65", servico: "Instalação / upgrade de memória RAM", maoObra: 65,
+    incluido: "- Instalação do módulo\n- Reconhecimento no sistema\n- Teste básico de funcionamento",
+    naoIncluido: "- O módulo de memória (salvo se constar no valor de peças deste orçamento)\n- Reparo de slot/placa" }
+];
+const ORC_CAMPOS = ["numero","data","cliente","whatsapp","equipamento","serial","defeito","entrada","acessorios","prazo","diagnostico","servico","tipo-peca","peca-desc","mao-obra","pecas","pix","parcelas","sinal","validade","garantia-dias","incluido","nao-incluido","garantia","exclusoes"];
+
+function orcNum(v){ const n = Number(String(v ?? "").replace(",", ".")); return isFinite(n) && n > 0 ? n : 0; }
+function orcTotal(d){ return orcNum(d["mao-obra"]) + orcNum(d.pecas); }
+function orcDataBR(iso){
+  if (!iso) return "";
+  const p = String(iso).split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : String(iso);
+}
+function orcLer(){
+  const d = {};
+  ORC_CAMPOS.forEach(c => { const el = $("orc-" + c); d[c] = el ? String(el.value ?? "").trim() : ""; });
+  return d;
+}
+function orcPreencher(d){
+  ORC_CAMPOS.forEach(c => { const el = $("orc-" + c); if (el) el.value = d[c] ?? ""; });
+  orcAtualizar();
+}
+function orcBloco(titulo, texto){
+  return texto ? "\n\n*" + titulo + "*\n" + texto : "";
+}
+function orcMensagem(d){
+  const total = orcTotal(d);
+  const pix = orcNum(d.pix) || total;
+  const parcelas = Math.floor(orcNum(d.parcelas));
+  const sinal = orcNum(d.sinal);
+  const validade = Math.floor(orcNum(d.validade)) || 10;
+  const garantiaDias = Math.floor(orcNum(d["garantia-dias"]));
+  let m = "*AGUIAR INFORMÁTICA — ORÇAMENTO Nº " + (d.numero || "___") + "*";
+  if (d.cliente) m += "\nCliente: " + d.cliente;
+  if (d.equipamento) m += "\nEquipamento: " + d.equipamento + (d.serial ? " | Série: " + d.serial : "");
+  m += "\nData: " + (orcDataBR(d.data) || "___") + " | Validade deste orçamento: " + validade + " dias";
+  m += orcBloco("DEFEITO RELATADO PELO CLIENTE", d.defeito);
+  m += orcBloco("ESTADO NA ENTRADA / AVARIAS JÁ EXISTENTES", d.entrada);
+  if (d.acessorios) m += "\n\nAcessórios entregues: " + d.acessorios;
+  m += orcBloco("DIAGNÓSTICO", d.diagnostico);
+  m += orcBloco("SERVIÇO QUE SERÁ FEITO", d.servico);
+  if (d["tipo-peca"] || d["peca-desc"]) {
+    m += "\n\n*PEÇA*\n" + (d["peca-desc"] || "Peça a definir") + (d["tipo-peca"] ? " (" + d["tipo-peca"] + ")" : "");
+    if (d["tipo-peca"] === "trazida pelo cliente") m += "\nPeça trazida pelo cliente: a garantia cobre apenas a instalação, não a peça.";
+  }
+  m += "\n\n*VALORES*";
+  m += "\nMão de obra: " + moeda(orcNum(d["mao-obra"]));
+  if (orcNum(d.pecas)) m += "\nPeças: " + moeda(orcNum(d.pecas));
+  m += "\n*Total: " + moeda(total) + "*";
+  m += "\nPix/dinheiro: " + moeda(pix);
+  if (parcelas > 1) m += " | Cartão: " + parcelas + "x de " + moeda(total / parcelas);
+  else if (parcelas === 1) m += " | Cartão: " + moeda(total) + " em 1x";
+  if (sinal) m += "\nSinal para encomenda de peça: " + moeda(sinal) + " | Saldo na entrega: " + moeda(Math.max(total - sinal, 0));
+  if (d.prazo) m += "\nPrazo estimado: " + d.prazo;
+  m += orcBloco("O QUE ESTÁ INCLUÍDO", d.incluido);
+  m += orcBloco("O QUE NÃO ESTÁ INCLUÍDO", d["nao-incluido"]);
+  if (garantiaDias || d.garantia) {
+    m += "\n\n*GARANTIA*";
+    if (garantiaDias) m += "\nGarantia da mão de obra: " + garantiaDias + " dias, contados da entrega.";
+    if (d.garantia) m += "\n" + d.garantia;
+  }
+  m += orcBloco("O QUE A GARANTIA NÃO COBRE", d.exclusoes);
+  m += "\n\nPara aprovar, responda: *APROVADO* (orçamento nº " + (d.numero || "___") + ", total " + moeda(total) + ").";
+  m += "\nSe aparecer outro defeito durante o serviço, paro, te aviso e só faço com sua nova aprovação antes de cobrar a mais.";
+  m += "\n\nAguiar Informática — R. Lourival Luiz Gomes, 116, Areias, São José/SC, 88113-835";
+  m += "\nWhatsApp (48) 99189-0567 · Seg–sex 8h–18h, sáb/dom 12h–18h";
+  return m;
+}
+function orcLinkWhats(d){
+  const digitos = String(d.whatsapp || "").replace(/\D/g, "");
+  if (digitos.length < 10) return null;
+  const numero = digitos.startsWith("55") ? digitos : "55" + digitos;
+  return "https://wa.me/" + numero + "?text=" + encodeURIComponent(orcMensagem(d));
+}
+function orcHtmlTexto(t){ return esc(t).replace(/\n/g, "<br>"); }
+function orcDocumento(d){
+  const total = orcTotal(d);
+  const pix = orcNum(d.pix) || total;
+  const parcelas = Math.floor(orcNum(d.parcelas));
+  const sinal = orcNum(d.sinal);
+  const validade = Math.floor(orcNum(d.validade)) || 10;
+  const garantiaDias = Math.floor(orcNum(d["garantia-dias"]));
+  const linha = (rotulo, valor) => valor ? "<tr><td><strong>" + esc(rotulo) + "</strong></td><td>" + orcHtmlTexto(valor) + "</td></tr>" : "";
+  const secao = (titulo, texto) => texto ? "<h2>" + esc(titulo) + "</h2><p>" + orcHtmlTexto(texto) + "</p>" : "";
+  let valores = "<table>"
+    + linha("Mão de obra", moeda(orcNum(d["mao-obra"])))
+    + (orcNum(d.pecas) ? linha("Peças", moeda(orcNum(d.pecas))) : "")
+    + linha("Total", moeda(total))
+    + linha("Pix/dinheiro", moeda(pix))
+    + (parcelas > 1 ? linha("Cartão", parcelas + "x de " + moeda(total / parcelas)) : "")
+    + (sinal ? linha("Sinal (encomenda de peça)", moeda(sinal)) + linha("Saldo na entrega", moeda(Math.max(total - sinal, 0))) : "")
+    + linha("Prazo estimado", d.prazo)
+    + linha("Validade deste orçamento", validade + " dias")
+    + "</table>";
+  return "<div class='cab'><img src='/img/logo-aguiar.jpg' alt='Logo da Aguiar Informática'>"
+    + "<div><h1>Aguiar Informática</h1>"
+    + "<p>R. Lourival Luiz Gomes, 116 - Areias, São José/SC, 88113-835<br>"
+    + "WhatsApp (48) 99189-0567 · Segunda a sexta 8h–18h, sábado e domingo 12h–18h</p></div></div>"
+    + "<h2>Orçamento nº " + esc(d.numero || "___") + "</h2>"
+    + "<table>"
+    + linha("Cliente", d.cliente)
+    + linha("WhatsApp do cliente", d.whatsapp)
+    + linha("Equipamento / modelo", d.equipamento)
+    + linha("Nº de série", d.serial)
+    + linha("Data", orcDataBR(d.data))
+    + linha("Acessórios entregues", d.acessorios)
+    + "</table>"
+    + secao("Defeito relatado pelo cliente", d.defeito)
+    + secao("Estado na entrada / avarias já existentes", d.entrada)
+    + secao("Diagnóstico", d.diagnostico)
+    + secao("Serviço que será feito", d.servico)
+    + secao("Peça", (d["peca-desc"] || "") + (d["tipo-peca"] ? " (" + d["tipo-peca"] + ")" : "") + (d["tipo-peca"] === "trazida pelo cliente" ? "\nPeça trazida pelo cliente: a garantia cobre apenas a instalação, não a peça." : ""))
+    + "<h2>Valores</h2>" + valores
+    + secao("O que está incluído", d.incluido)
+    + secao("O que não está incluído", d["nao-incluido"])
+    + secao("Garantia", (garantiaDias ? "Garantia da mão de obra: " + garantiaDias + " dias, contados da entrega.\n" : "") + (d.garantia || ""))
+    + secao("O que a garantia não cobre", d.exclusoes)
+    + "<p style='margin-top:18px'>Aceite: aprovo o orçamento nº " + esc(d.numero || "___") + ", no total de " + esc(moeda(total)) + ", nos termos acima. Se aparecer outro defeito durante o serviço, serei avisado e nada a mais será feito ou cobrado sem minha nova aprovação.</p>"
+    + "<div class='assin'><div>Cliente (assinatura e data)</div><div>Aguiar Informática</div></div>";
+}
+function orcSalvos(){
+  try { const v = JSON.parse(localStorage.getItem(ORC_CHAVE) || "[]"); return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+}
+function orcGravar(lista){
+  try { localStorage.setItem(ORC_CHAVE, JSON.stringify(lista)); return true; }
+  catch (e) { return false; }
+}
+function orcProximoNumero(){
+  let seq = 0;
+  try { seq = Number(localStorage.getItem(ORC_SEQ) || 0) || 0; } catch (e) {}
+  return new Date().getFullYear() + "-" + String(seq + 1).padStart(3, "0");
+}
+function orcNovo(){
+  orcPreencher({
+    numero: orcProximoNumero(),
+    data: new Date().toISOString().slice(0, 10),
+    "mao-obra": "0", pecas: "0", sinal: "0", validade: "10",
+    garantia: ORC_GARANTIA_PADRAO,
+    exclusoes: ORC_EXCLUSOES_PADRAO,
+    "nao-incluido": ORC_NAO_INCLUIDO_GERAL
+  });
+}
+function orcAtualizar(){
+  const d = orcLer();
+  const total = orcTotal(d);
+  const sinal = orcNum(d.sinal);
+  $("orc-total").innerHTML = "Total: <b>" + esc(moeda(total)) + "</b>"
+    + (sinal ? "<br>Sinal: " + esc(moeda(sinal)) + " · Saldo na entrega: " + esc(moeda(Math.max(total - sinal, 0))) : "");
+  $("orc-mensagem").value = orcMensagem(d);
+  const wa = orcLinkWhats(d);
+  const btnWa = $("orc-wa");
+  if (wa) { btnWa.href = wa; btnWa.classList.remove("hidden"); }
+  else { btnWa.removeAttribute("href"); btnWa.classList.add("hidden"); }
+}
+function orcRenderizarLista(){
+  const lista = orcSalvos().slice().sort((a, b) => String(b.salvoEm).localeCompare(String(a.salvoEm)));
+  const box = $("orc-lista");
+  if (!lista.length) { box.innerHTML = "<p class='sub'>Nenhum orçamento salvo ainda.</p>"; return; }
+  box.innerHTML = lista.map(o => {
+    const d = o.dados || {};
+    return "<article class='equip'><div class='topo'><h3>Nº " + esc(d.numero || "sem número") + " — " + esc(d.cliente || "sem cliente") + "</h3>"
+      + "<span class='status'>" + esc(moeda(orcTotal(d))) + "</span></div>"
+      + "<p>" + esc(d.equipamento || "") + (d.servico ? " · " + esc(String(d.servico).split("\n")[0]) : "") + "</p>"
+      + "<p>Salvo em " + esc(new Date(o.salvoEm).toLocaleString("pt-BR")) + "</p>"
+      + "<div class='acoes'><button type='button' class='editar' data-orc-abrir='" + esc(o.id) + "'>Abrir</button>"
+      + "<button type='button' class='excluir' data-orc-excluir='" + esc(o.id) + "'>Excluir</button></div></article>";
+  }).join("");
+  box.querySelectorAll("button[data-orc-abrir]").forEach(b => b.onclick = () => {
+    const o = orcSalvos().find(x => x.id === b.dataset.orcAbrir);
+    if (!o) return;
+    orcPreencher(o.dados || {});
+    $("card-orcamentos").scrollIntoView({ behavior: "smooth", block: "start" });
+    mostrarMsg($("orc-msg"), "Orçamento nº " + ((o.dados || {}).numero || "") + " aberto para edição/envio.", true);
+  });
+  box.querySelectorAll("button[data-orc-excluir]").forEach(b => b.onclick = () => {
+    const o = orcSalvos().find(x => x.id === b.dataset.orcExcluir);
+    if (!o) return;
+    if (!confirm("Excluir o orçamento nº " + ((o.dados || {}).numero || "") + " de " + ((o.dados || {}).cliente || "cliente") + "? Essa ação não tem volta.")) return;
+    orcGravar(orcSalvos().filter(x => x.id !== o.id));
+    orcRenderizarLista();
+    mostrarMsg($("orc-msg"), "Orçamento excluído deste aparelho.", true);
+  });
+}
+function orcInit(){
+  if (!$("orc-form")) return;
+  const presets = $("orc-presets");
+  presets.innerHTML = ORC_PRESETS.map((p, i) => "<button type='button' data-orc-preset='" + i + "'>" + esc(p.nome) + "</button>").join("");
+  presets.querySelectorAll("button[data-orc-preset]").forEach(b => b.onclick = () => {
+    const p = ORC_PRESETS[Number(b.dataset.orcPreset)];
+    $("orc-servico").value = p.servico;
+    $("orc-mao-obra").value = p.maoObra;
+    $("orc-incluido").value = p.incluido;
+    $("orc-nao-incluido").value = p.naoIncluido + "\n" + ORC_NAO_INCLUIDO_GERAL;
+    orcAtualizar();
+    mostrarMsg($("orc-msg"), "Serviço preenchido: " + p.servico + " (" + moeda(p.maoObra) + "). Confira cliente, equipamento e garantia antes de enviar.", true);
+  });
+  $("orc-form").addEventListener("input", orcAtualizar);
+  $("orc-form").addEventListener("submit", e => e.preventDefault());
+  $("orc-novo").onclick = () => { orcNovo(); mostrarMsg($("orc-msg"), "Novo orçamento em branco, com validade de 10 dias. Preencha o prazo de garantia antes de enviar.", true); };
+  $("orc-salvar").onclick = () => {
+    const d = orcLer();
+    if (!d.cliente && !d.servico) { mostrarMsg($("orc-msg"), "Preencha pelo menos o cliente ou o serviço antes de salvar.", false); return; }
+    const lista = orcSalvos();
+    const existente = lista.findIndex(o => (o.dados || {}).numero && o.dados.numero === d.numero);
+    const registro = { id: existente >= 0 ? lista[existente].id : Date.now() + "-" + Math.random().toString(36).slice(2, 8), salvoEm: new Date().toISOString(), dados: d };
+    if (existente >= 0) lista[existente] = registro; else lista.push(registro);
+    if (!orcGravar(lista)) { mostrarMsg($("orc-msg"), "Não foi possível salvar neste navegador (armazenamento indisponível ou cheio). Copie a mensagem ou imprima o PDF.", false); return; }
+    try {
+      const seqAtual = Number(localStorage.getItem(ORC_SEQ) || 0) || 0;
+      const m = String(d.numero).match(/-(\d+)$/);
+      if (m && Number(m[1]) > seqAtual) localStorage.setItem(ORC_SEQ, String(Number(m[1])));
+    } catch (e) {}
+    orcRenderizarLista();
+    mostrarMsg($("orc-msg"), "Orçamento nº " + (d.numero || "") + " salvo neste aparelho. Ele não fica na nuvem: se trocar de celular/navegador, não aparece lá.", true);
+  };
+  $("orc-copiar").onclick = async () => {
+    orcAtualizar();
+    const texto = $("orc-mensagem").value;
+    try { await navigator.clipboard.writeText(texto); mostrarMsg($("orc-msg"), "Mensagem copiada! Cole no WhatsApp do cliente.", true); }
+    catch (e) { $("orc-mensagem").focus(); $("orc-mensagem").select(); mostrarMsg($("orc-msg"), "Não consegui copiar automaticamente: a mensagem está selecionada, copie manualmente.", false); }
+  };
+  $("orc-imprimir").onclick = () => {
+    $("orc-print").innerHTML = orcDocumento(orcLer());
+    window.print();
+  };
+  orcNovo();
+  orcRenderizarLista();
+}
+orcInit();
+</script>
+
 </body>
 </html>
