@@ -254,11 +254,11 @@ textarea{resize:vertical;min-height:96px}
 <div><label for="orc-pecas">Peças (R$)</label><input id="orc-pecas" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
 <div><label for="orc-pix">Valor no Pix/dinheiro (R$, opcional)</label><input id="orc-pix" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Vazio = total"></div>
 <div><label for="orc-parcelas">Cartão: nº de parcelas</label><input id="orc-parcelas" type="number" min="1" max="24" step="1" inputmode="numeric" placeholder="Ex.: 3"></div>
-<div><label for="orc-sinal">Sinal para encomenda de peça (R$)</label><input id="orc-sinal" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
+<div><label for="orc-sinal">Sinal para encomenda de peça (R$ — padrão: 50% da peça)</label><input id="orc-sinal" type="number" min="0" step="0.01" inputmode="decimal" value="0"></div>
 <div><label for="orc-validade">Validade do orçamento (dias)</label><input id="orc-validade" type="number" min="1" max="365" step="1" inputmode="numeric" value="10"></div>
 <div><label for="orc-garantia-dias">Garantia da mão de obra (dias)</label><input id="orc-garantia-dias" type="number" min="0" max="3650" step="1" inputmode="numeric" value="90"></div>
 </div>
-<p class="orc-aviso">Padrão da Aguiar Informática: orçamento válido por 10 dias e garantia da mão de obra de 90 dias, contados da entrega. Você pode ajustar em um orçamento específico antes de enviar.</p>
+<p class="orc-aviso">Padrão da Aguiar Informática: orçamento válido por 10 dias, garantia da mão de obra de 90 dias contados da entrega, sinal de 50% do valor da peça para encomenda (calculado automaticamente ao preencher Peças) e sem taxa de diagnóstico. Você pode ajustar em um orçamento específico antes de enviar.</p>
 <label for="orc-incluido">O que está INCLUÍDO</label>
 <textarea id="orc-incluido" maxlength="3000"></textarea>
 <label for="orc-nao-incluido">O que NÃO está incluído</label>
@@ -1138,7 +1138,7 @@ function orcMensagem(d){
   m += "\nPix/dinheiro: " + moeda(pix);
   if (parcelas > 1) m += " | Cartão: " + parcelas + "x de " + moeda(total / parcelas);
   else if (parcelas === 1) m += " | Cartão: " + moeda(total) + " em 1x";
-  if (sinal) m += "\nSinal para encomenda de peça: " + moeda(sinal) + " | Saldo na entrega: " + moeda(Math.max(total - sinal, 0));
+  if (sinal) m += "\nSinal para encomenda de peça" + (orcNum(d.pecas) && Math.abs(sinal - orcNum(d.pecas) / 2) < 0.01 ? " (50% do valor da peça)" : "") + ": " + moeda(sinal) + " | Saldo na entrega: " + moeda(Math.max(total - sinal, 0));
   if (d.prazo) m += "\nPrazo estimado: " + d.prazo;
   m += orcBloco("O QUE ESTÁ INCLUÍDO", d.incluido);
   m += orcBloco("O QUE NÃO ESTÁ INCLUÍDO", d["nao-incluido"]);
@@ -1283,7 +1283,13 @@ function orcInit(){
     orcAtualizar();
     mostrarMsg($("orc-msg"), "Serviço preenchido: " + p.servico + " (" + moeda(p.maoObra) + "). Confira cliente, equipamento e garantia antes de enviar.", true);
   });
-  $("orc-form").addEventListener("input", orcAtualizar);
+  $("orc-form").addEventListener("input", e => {
+    if (e.target && e.target.id === "orc-pecas") {
+      const pecas = orcNum(e.target.value);
+      $("orc-sinal").value = pecas ? (Math.round(pecas * 50) / 100).toFixed(2) : "0";
+    }
+    orcAtualizar();
+  });
   $("orc-form").addEventListener("submit", e => e.preventDefault());
   $("orc-novo").onclick = () => { orcNovo(); mostrarMsg($("orc-msg"), "Novo orçamento em branco, com validade de 10 dias e garantia da mão de obra de 90 dias.", true); };
   $("orc-salvar").onclick = () => {
